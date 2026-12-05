@@ -1,0 +1,30 @@
+<app-page-header title="بطولات الملعب" subtitle="أنشئ بطولة وأدر الفرق والمباريات والنتائج"></app-page-header>
+<div class="card-g mb-3">
+  <h3>بطولة جديدة</h3>
+  <div class="row g-2">
+    <div class="col-12 col-md-3"><input class="form-control" placeholder="اسم البطولة" [(ngModel)]="n.name"></div>
+    <div class="col-6 col-md-3"><select class="form-select" [(ngModel)]="n.fieldId"><option value="">الملعب</option><option *ngFor="let f of ctx.fields()" [value]="f.id">{{ f.name }}</option></select></div>
+    <div class="col-6 col-md-2"><input type="date" class="form-control" [(ngModel)]="n.startDate"></div>
+    <div class="col-4 col-md-2"><input type="number" class="form-control" placeholder="الرسوم" [(ngModel)]="n.fee"></div>
+    <div class="col-4 col-md-2"><input type="number" class="form-control" placeholder="عدد الفرق" [(ngModel)]="n.maxTeams"></div>
+    <div class="col-8 col-md-4"><input class="form-control" placeholder="الجوائز" [(ngModel)]="n.prize"></div>
+    <div class="col-12 col-md-2"><button class="btn-g w-100 justify-content-center" (click)="create()">إنشاء</button></div>
+  </div>
+</div>
+<div class="card-g mb-3" *ngFor="let t of list()">
+  <div class="d-flex justify-content-between flex-wrap gap-2">
+    <div><h3 class="mb-0">🏆 {{ t.name }}</h3><span class="muted">{{ store.fieldName(t.fieldId) }} · {{ t.startDate | arDate }} · {{ t.teams.length }}/{{ t.maxTeams }} فريق · {{ t.fee | egp }}</span></div>
+    <div class="d-flex gap-2 align-items-start">
+      <select class="form-select" [(ngModel)]="t.status" (ngModelChange)="store.save()"><option value="registration">التسجيل مفتوح</option><option value="ongoing">جارية</option><option value="finished">انتهت</option></select>
+      <button class="btn-o" (click)="draw(t)" [disabled]="t.teams.length < 2">قرعة وجدول</button>
+    </div>
+  </div>
+  <div class="pill-list my-2"><span class="pill" *ngFor="let x of t.teams">{{ x.name }}</span></div>
+  <div *ngFor="let f of t.fixtures" class="d-flex justify-content-between align-items-center border-top py-2 gap-2 flex-wrap">
+    <span class="muted">{{ f.round }}</span><strong>{{ f.teamA }}</strong>
+    <span class="d-flex gap-1 align-items-center"><input type="number" class="form-control" style="width:64px" [(ngModel)]="f.scoreA"> - <input type="number" class="form-control" style="width:64px" [(ngModel)]="f.scoreB"></span>
+    <strong>{{ f.teamB }}</strong>
+  </div>
+  <button class="btn-g mt-2" *ngIf="t.fixtures.length" (click)="store.save(); toast.show('تم حفظ النتائج ✔')">حفظ النتائج</button>
+</div>
+<div class="empty" *ngIf="!list().length">لا توجد بطولات بعد</div>

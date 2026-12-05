@@ -1,0 +1,28 @@
+<app-page-header title="العروض" subtitle="املأ الساعات الفاضية بخصم في 3 خطوات"></app-page-header>
+<div class="card-g mb-3">
+  <h3>قوالب جاهزة</h3>
+  <div class="d-flex gap-2 flex-wrap"><button class="btn-o" *ngFor="let t of templates" (click)="use(t)">{{ t.title }}</button></div>
+</div>
+<div class="card-g mb-3">
+  <h3>إنشاء عرض</h3>
+  <div class="row g-2">
+    <div class="col-12 col-md-3"><label class="form-label">1) الملعب</label><select class="form-select" [(ngModel)]="n.fieldId"><option value="">اختر</option><option *ngFor="let f of ctx.fields()" [value]="f.id">{{ f.name }}</option></select></div>
+    <div class="col-6 col-md-2"><label class="form-label">2) من الساعة</label><select class="form-select" [(ngModel)]="n.from"><option *ngFor="let h of hrs" [ngValue]="h">{{ h | hour }}</option></select></div>
+    <div class="col-6 col-md-2"><label class="form-label">إلى</label><select class="form-select" [(ngModel)]="n.to"><option *ngFor="let h of hrs" [ngValue]="h">{{ h | hour }}</option></select></div>
+    <div class="col-6 col-md-2"><label class="form-label">3) الخصم %</label><input type="number" min="5" max="60" class="form-control" [(ngModel)]="n.discount"></div>
+    <div class="col-6 col-md-3"><label class="form-label">اسم العرض</label><input class="form-control" [(ngModel)]="n.title"></div>
+    <div class="col-12"><button class="btn-g" (click)="create()">نشر العرض</button></div>
+  </div>
+</div>
+<div class="card-g table-wrap">
+  <table class="table-g">
+    <tr><th>العرض</th><th>الملعب</th><th>الوقت</th><th>الخصم</th><th>حجوزات العرض</th><th>الحالة</th><th></th></tr>
+    <tr *ngFor="let o of offers()">
+      <td>{{ o.title }}</td><td>{{ store.fieldName(o.fieldId) }}</td><td>{{ o.fromHour | hour }} - {{ o.toHour | hour }}</td><td>{{ o.discountPercent }}%</td>
+      <td>{{ used(o) }}</td>
+      <td><button class="btn-sm2" [class]="o.active ? 'btn-g' : 'btn-o'" (click)="o.active = !o.active; store.save()">{{ o.active ? 'مفعّل' : 'متوقف' }}</button></td>
+      <td><button class="btn-d btn-sm2" (click)="remove(o)">حذف</button></td>
+    </tr>
+  </table>
+  <div class="empty" *ngIf="!offers().length">لا توجد عروض</div>
+</div>

@@ -1,0 +1,14 @@
+<app-page-header title="الموظفين" subtitle="حسابات بصلاحيات محدودة للمشرف والمحاسب"></app-page-header>
+<div class="card-g mb-3"><div class="row g-2">
+  <div class="col-12 col-md-4"><input class="form-control" placeholder="الاسم" [(ngModel)]="n.name"></div>
+  <div class="col-12 col-md-3"><input class="form-control" placeholder="رقم الموبايل" [(ngModel)]="n.phone"></div>
+  <div class="col-6 col-md-3"><select class="form-select" [(ngModel)]="n.role"><option>مشرف</option><option>محاسب</option></select></div>
+  <div class="col-6 col-md-2"><button class="btn-g w-100 justify-content-center" (click)="add()">إضافة</button></div>
+</div>
+<p class="muted mt-2 mb-0">المشرف: يدير الحجوزات والتقويم. المحاسب: يرى الإيرادات فقط.</p></div>
+<div class="card-g table-wrap"><table class="table-g">
+  <tr><th>الاسم</th><th>الموبايل</th><th>الدور</th><th>الحالة</th><th></th></tr>
+  <tr *ngFor="let s of list()"><td>{{ s.name }}</td><td>{{ s.phone }}</td><td>{{ s.role }}</td>
+    <td><button class="btn-sm2" [class]="s.active ? 'btn-g' : 'btn-o'" (click)="s.active = !s.active; store.save()">{{ s.active ? 'نشط' : 'موقوف' }}</button></td>
+    <td><button class="btn-d btn-sm2" (click)="remove(s)">حذف</button></td></tr>
+</table><div class="empty" *ngIf="!list().length">لا يوجد موظفين</div></div>

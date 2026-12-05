@@ -1,0 +1,30 @@
+<app-page-header title="ملاعبي والأسعار" subtitle="الأسعار والمواعيد وسياسة العربون والإلغاء">
+  <button class="btn-g" (click)="adding = !adding"><span class="material-symbols-outlined">add</span> إضافة ملعب</button>
+</app-page-header>
+<div class="card-g mb-3" *ngIf="adding">
+  <h3>ملعب جديد</h3>
+  <div class="row g-2">
+    <div class="col-12 col-md-4"><input class="form-control" placeholder="اسم الملعب" [(ngModel)]="nf.name"></div>
+    <div class="col-6 col-md-3"><select class="form-select" [(ngModel)]="nf.gov" (ngModelChange)="nf.city = ''"><option value="">المحافظة</option><option *ngFor="let g of store.db.governorates" [value]="g.name">{{ g.name }}</option></select></div>
+    <div class="col-6 col-md-3"><select class="form-select" [(ngModel)]="nf.city"><option value="">المدينة</option><option *ngFor="let c of cities()" [value]="c">{{ c }}</option></select></div>
+    <div class="col-6 col-md-2"><select class="form-select" [(ngModel)]="nf.size"><option>5x5</option><option>6x6</option><option>7x7</option><option>11x11</option></select></div>
+    <div class="col-12"><button class="btn-g" (click)="add()">إرسال للمراجعة</button></div>
+  </div>
+</div>
+<div class="card-g mb-3" *ngFor="let f of ctx.fields()">
+  <div class="d-flex justify-content-between flex-wrap gap-2 mb-2">
+    <div><h3 class="mb-0">{{ f.name }}</h3><span class="muted">{{ f.city }}، {{ f.governorate }} · {{ f.size }}</span></div>
+    <div><app-status [value]="f.status"></app-status> <span class="badge text-bg-info" *ngIf="f.verified">موثّق</span></div>
+  </div>
+  <div class="row g-2">
+    <div class="col-6 col-md-3"><label class="form-label">سعر الساعة الصباحي</label><input type="number" class="form-control" [(ngModel)]="f.priceDay"></div>
+    <div class="col-6 col-md-3"><label class="form-label">سعر الساعة المسائي</label><input type="number" class="form-control" [(ngModel)]="f.priceNight"></div>
+    <div class="col-6 col-md-2"><label class="form-label">المسائي من</label><select class="form-select" [(ngModel)]="f.nightFrom"><option *ngFor="let h of hrs" [ngValue]="h">{{ h | hour }}</option></select></div>
+    <div class="col-6 col-md-2"><label class="form-label">يفتح</label><select class="form-select" [(ngModel)]="f.openHour"><option *ngFor="let h of hrs" [ngValue]="h">{{ h | hour }}</option></select></div>
+    <div class="col-6 col-md-2"><label class="form-label">يقفل</label><select class="form-select" [(ngModel)]="f.closeHour"><option *ngFor="let h of hrsEnd" [ngValue]="h">{{ h | hour }}</option></select></div>
+    <div class="col-6 col-md-3"><label class="form-label">نسبة العربون %</label><input type="number" min="10" max="100" class="form-control" [(ngModel)]="f.depositPercent"></div>
+    <div class="col-6 col-md-3"><label class="form-label">إلغاء مجاني قبل (ساعة)</label><input type="number" class="form-control" [(ngModel)]="f.cancelHours"></div>
+    <div class="col-12 col-md-3 d-flex align-items-end"><button class="btn-g" (click)="save(f)">حفظ</button></div>
+  </div>
+</div>
+<div class="empty" *ngIf="!ctx.fields().length">لا توجد ملاعب. أضف ملعبك الأول.</div>

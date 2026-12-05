@@ -1,0 +1,37 @@
+<app-page-header title="التقويم" subtitle="كل الحجوزات (أونلاين وتليفوني) في مكان واحد"></app-page-header>
+<div class="card-g mb-3">
+  <div class="day-tabs">
+    <div class="day-tab" *ngFor="let d of days" [class.active]="d.value === date" (click)="date = d.value">{{ d.weekday }}<br><small>{{ d.day }}</small></div>
+  </div>
+  <div class="d-flex gap-3 mt-2 small flex-wrap">
+    <span>🟦 أونلاين</span><span>🟨 تليفوني</span><span>🟥 مقفول</span><span>⬜ فاضي (اضغط للحجز أو القفل)</span>
+  </div>
+</div>
+<div class="card-g">
+  <div class="cal" [style.grid-template-columns]="'70px repeat(' + fields().length + ', minmax(130px, 1fr))'">
+    <div class="cal-cell cal-head">الساعة</div>
+    <div class="cal-cell cal-head" *ngFor="let f of fields()">{{ f.name }}</div>
+    <ng-container *ngFor="let h of hours()">
+      <div class="cal-cell cal-head">{{ h | hour }}</div>
+      <ng-container *ngFor="let f of fields()">
+        <div *ngIf="h < f.openHour || h >= f.closeHour" class="cal-cell past">—</div>
+        <div *ngIf="h >= f.openHour && h < f.closeHour" class="cal-cell" [ngClass]="cellClass(f, h)" (click)="click(f, h)">
+          <ng-container *ngIf="store.bookingAt(f, date, h) as b">{{ b.userName }}<br><small>{{ b.source === 'phone' ? 'تليفوني' : 'أونلاين' }}</small></ng-container>
+          <ng-container *ngIf="!store.bookingAt(f, date, h) && store.slotState(f, date, h) === 'closed'">مقفول</ng-container>
+        </div>
+      </ng-container>
+    </ng-container>
+  </div>
+</div>
+<div class="modal-bg" *ngIf="sel" (click)="sel = null">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+    <h3>{{ sel.f.name }} - {{ sel.h | hour }}</h3>
+    <div class="d-flex flex-column gap-2">
+      <button class="btn-g justify-content-center" *ngIf="state(sel.f, sel.h) === 'free'" (click)="book()">حجز تليفوني</button>
+      <button class="btn-d" *ngIf="state(sel.f, sel.h) === 'free'" (click)="toggleClose()">قفل الساعة (صيانة)</button>
+      <button class="btn-o justify-content-center" *ngIf="state(sel.f, sel.h) === 'closed'" (click)="toggleClose()">فتح الساعة</button>
+      <button class="btn-o justify-content-center" (click)="sel = null">إغلاق</button>
+    </div>
+  </div>
+</div>
+<div class="empty" *ngIf="!fields().length">لا توجد ملاعب معتمدة بعد</div>

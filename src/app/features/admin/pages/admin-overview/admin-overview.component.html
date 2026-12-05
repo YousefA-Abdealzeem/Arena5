@@ -1,0 +1,23 @@
+<app-page-header title="نظرة عامة" subtitle="حالة المنصة الآن"></app-page-header>
+<div class="row g-3 mb-3">
+  <div class="col-6 col-lg-3"><app-stat icon="stadium" label="الملاعب المعتمدة" [value]="approved()"></app-stat></div>
+  <div class="col-6 col-lg-3"><app-stat icon="group" label="اللاعبين" [value]="players()" color="#1d6fa5"></app-stat></div>
+  <div class="col-6 col-lg-3"><app-stat icon="event_available" label="حجوزات اليوم" [value]="today()" color="#f5a623"></app-stat></div>
+  <div class="col-6 col-lg-3"><app-stat icon="payments" label="عمولات الشهر" [value]="commission() | egp" color="#c0392b"></app-stat></div>
+</div>
+<div class="row g-3">
+  <div class="col-12 col-lg-6"><div class="card-g">
+    <h3>ملاعب تنتظر الموافقة ({{ pendingFields().length }})</h3>
+    <div *ngFor="let f of pendingFields()" class="d-flex justify-content-between border-top py-2"><span>{{ f.name }} · {{ f.city }}</span><a routerLink="/admin/approvals" class="text-primary-g">مراجعة</a></div>
+    <div class="empty" *ngIf="!pendingFields().length">لا توجد طلبات</div>
+  </div></div>
+  <div class="col-12 col-lg-6"><div class="card-g">
+    <h3>شكاوى مفتوحة ({{ openComplaints() }}) · تقييمات للمراجعة ({{ pendingReviews() }})</h3>
+    <a routerLink="/admin/complaints" class="btn-o btn-sm2">الشكاوى</a> <a routerLink="/admin/reviews" class="btn-o btn-sm2">التقييمات</a>
+  </div></div>
+  <div class="col-12"><div class="card-g">
+    <h3>آخر الحجوزات</h3>
+    <div class="table-wrap"><table class="table-g"><tr><th>العميل</th><th>الملعب</th><th>الموعد</th><th>المبلغ</th><th>الحالة</th></tr>
+      <tr *ngFor="let b of recent()"><td>{{ b.userName }}</td><td>{{ store.fieldName(b.fieldId) }}</td><td>{{ b.date }} · {{ b.startHour | hour }}</td><td>{{ b.total | egp }}</td><td><app-status [value]="b.status"></app-status></td></tr></table></div>
+  </div></div>
+</div>

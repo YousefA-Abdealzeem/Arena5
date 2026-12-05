@@ -1,0 +1,23 @@
+<app-page-header title="إنشاء مباراة مفتوحة" subtitle="حدد الملعب والموعد وعدد اللاعبين وسيتم تقسيم التكلفة"></app-page-header>
+<div class="card-g" style="max-width:640px">
+  <div class="row g-3">
+    <div class="col-12" *ngIf="fromBooking"><div class="alert alert-info mb-0">سيتم استخدام حجزك الحالي لهذه المباراة.</div></div>
+    <div class="col-12">
+      <label class="form-label">الملعب</label>
+      <select class="form-select" [(ngModel)]="fieldId" [disabled]="fromBooking"><option value="">اختر</option><option *ngFor="let f of store.approvedFields()" [value]="f.id">{{ f.name }} - {{ f.city }}</option></select>
+    </div>
+    <div class="col-6"><label class="form-label">اليوم</label>
+      <select class="form-select" [(ngModel)]="date" [disabled]="fromBooking"><option *ngFor="let d of days" [value]="d.value">{{ d.weekday }} {{ d.day }}</option></select></div>
+    <div class="col-6"><label class="form-label">الساعة</label>
+      <select class="form-select" [(ngModel)]="start" [disabled]="fromBooking"><option [ngValue]="null">اختر</option><option *ngFor="let h of freeHours()" [ngValue]="h">{{ h | hour }}</option></select></div>
+    <div class="col-6"><label class="form-label">المدة</label>
+      <select class="form-select" [(ngModel)]="hours" [disabled]="fromBooking"><option [ngValue]="1">ساعة</option><option [ngValue]="2">ساعتين</option></select></div>
+    <div class="col-6"><label class="form-label">عدد اللاعبين المطلوب</label><input class="form-control" type="number" min="2" [(ngModel)]="needed"></div>
+    <div class="col-6"><label class="form-label">المستوى</label>
+      <select class="form-select" [(ngModel)]="level"><option>مبتدئ</option><option>متوسط</option><option>قوي</option></select></div>
+    <div class="col-6"><label class="form-label">ملاحظات</label><input class="form-control" [(ngModel)]="note"></div>
+    <div class="col-12"><div class="pill">التكلفة للاعب: {{ perPlayer() | egp }}</div></div>
+    <div class="col-12 text-danger small" *ngIf="error">{{ error }}</div>
+    <div class="col-12"><button class="btn-g" (click)="create()">إنشاء المباراة</button></div>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+<a class="field-card" [routerLink]="['/home/fields', field.id]">
+  <div class="field-cover" [style.background]="'linear-gradient(135deg,' + field.color + '55, #0d1410 85%)'">
+    <span class="material-symbols-outlined">stadium</span>
+    <span class="chip" *ngIf="field.featured">مميز</span>
+    <span class="chip chip-r" *ngIf="field.verified"><span class="material-symbols-outlined" style="font-size:14px;font-variation-settings:'FILL' 1">verified</span> موثّق</span>
+  </div>
+  <div class="field-body">
+    <div class="d-flex justify-content-between align-items-start gap-2">
+      <h3>{{ field.name }}</h3>
+      <span class="rating text-nowrap">★ {{ field.rating || 'جديد' }}</span>
+    </div>
+    <p class="muted mb-0 mt-1"><span class="material-symbols-outlined">location_on</span> {{ field.city }}، {{ field.governorate }}</p>
+    <div class="d-flex flex-wrap gap-1 my-3">
+      <span class="badge text-bg-primary">{{ field.size }}</span>
+      <span class="badge text-bg-light" *ngFor="let f of field.features.slice(0, 2)">{{ f }}</span>
+    </div>
+    <div class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top">
+      <span class="muted">يبدأ من</span>
+      <span class="price-tag">{{ field.priceDay | egp }}<small class="muted fw-normal"> / ساعة</small></span>
+    </div>
+  </div>
+</a>

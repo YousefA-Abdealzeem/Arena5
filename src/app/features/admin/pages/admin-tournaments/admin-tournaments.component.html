@@ -1,0 +1,6 @@
+<app-page-header title="البطولات" subtitle="متابعة كل البطولات على المنصة"></app-page-header>
+<div class="card-g table-wrap"><table class="table-g">
+  <tr><th>البطولة</th><th>الملعب</th><th>البداية</th><th>الفرق</th><th>الرسوم</th><th>رسوم خدمة المنصة (10%)</th><th>الحالة</th><th></th></tr>
+  <tr *ngFor="let t of store.db.tournaments"><td>{{ t.name }}</td><td>{{ store.fieldName(t.fieldId) }}</td><td>{{ t.startDate }}</td><td>{{ t.teams.length }}/{{ t.maxTeams }}</td><td>{{ t.fee | egp }}</td><td>{{ t.fee * t.teams.length * 0.1 | egp }}</td><td><app-status [value]="t.status"></app-status></td>
+    <td><button class="btn-d btn-sm2" (click)="remove(t.id)">حذف</button></td></tr>
+</table><div class="empty" *ngIf="!store.db.tournaments.length">لا توجد بطولات</div></div>

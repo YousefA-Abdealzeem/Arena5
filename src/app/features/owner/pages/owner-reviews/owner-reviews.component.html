@@ -1,0 +1,7 @@
+<app-page-header title="التقييمات" subtitle="آراء اللاعبين في ملاعبك"></app-page-header>
+<div class="row g-3 mb-3"><div class="col-6 col-md-3" *ngFor="let f of ctx.fields()"><app-stat icon="star" [label]="f.name" [value]="f.rating || '—'" color="#f5a623"></app-stat></div></div>
+<div class="card-g mb-2" *ngFor="let r of list()">
+  <div class="d-flex justify-content-between"><div><strong>{{ r.userName }}</strong> <span class="rating">{{ '★'.repeat(r.rating) }}</span><div class="muted">{{ store.fieldName(r.fieldId) }} · {{ r.date | arDate }}</div></div><app-status [value]="r.status"></app-status></div>
+  <p class="mb-0 mt-1">{{ r.comment }}</p>
+</div>
+<div class="empty" *ngIf="!list().length">لا توجد تقييمات بعد</div>

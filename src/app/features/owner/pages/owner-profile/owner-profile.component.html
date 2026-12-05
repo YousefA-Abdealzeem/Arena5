@@ -1,0 +1,28 @@
+<app-page-header title="بيانات الملعب" subtitle="الاسم والموقع والصور والمميزات التي تظهر للاعبين"></app-page-header>
+<div class="mb-3" *ngIf="ctx.fields().length > 1">
+  <select class="form-select" style="max-width:300px" [(ngModel)]="fid"><option *ngFor="let f of ctx.fields()" [value]="f.id">{{ f.name }}</option></select>
+</div>
+<ng-container *ngIf="field() as f">
+  <div class="row g-3">
+    <div class="col-12 col-lg-8"><div class="card-g"><div class="row g-3">
+      <div class="col-12 col-md-6"><label class="form-label">اسم الملعب</label><input class="form-control" [(ngModel)]="f.name"></div>
+      <div class="col-12 col-md-6"><label class="form-label">رقم التواصل</label><input class="form-control" [(ngModel)]="f.phone"></div>
+      <div class="col-6"><label class="form-label">المحافظة</label><select class="form-select" [(ngModel)]="f.governorate"><option *ngFor="let g of store.db.governorates" [value]="g.name">{{ g.name }}</option></select></div>
+      <div class="col-6"><label class="form-label">المدينة</label><select class="form-select" [(ngModel)]="f.city"><option *ngFor="let c of cities(f)" [value]="c">{{ c }}</option></select></div>
+      <div class="col-12"><label class="form-label">العنوان بالتفصيل</label><input class="form-control" [(ngModel)]="f.address"></div>
+      <div class="col-6"><label class="form-label">الحجم</label><select class="form-select" [(ngModel)]="f.size"><option>5x5</option><option>6x6</option><option>7x7</option><option>11x11</option></select></div>
+      <div class="col-6"><label class="form-label">نوع الأرضية</label><select class="form-select" [(ngModel)]="f.surface"><option>نجيلة صناعية</option><option>نجيلة طبيعية</option><option>أسفلت</option></select></div>
+      <div class="col-12"><label class="form-label">المميزات</label>
+        <div class="pill-list"><label *ngFor="let x of all" class="pill" style="cursor:pointer"><input type="checkbox" [checked]="f.features.includes(x)" (change)="toggle(f, x)"> {{ x }}</label></div></div>
+      <div class="col-12"><button class="btn-g" (click)="save()">حفظ البيانات</button></div>
+    </div></div></div>
+    <div class="col-12 col-lg-4"><div class="card-g">
+      <h3>الصور</h3>
+      <div class="field-cover mb-2" style="height:140px;border-radius:12px" [style.background]="'linear-gradient(135deg,' + f.color + '55, #0d1410 85%)'"><span class="material-symbols-outlined">stadium</span></div>
+      <label class="form-label">لون الغلاف</label><input type="color" class="form-control form-control-color mb-2" [(ngModel)]="f.color">
+      <label class="form-label">رفع صور</label><input type="file" class="form-control" multiple accept="image/*" (change)="uploaded()">
+      <p class="muted mt-2 mb-0">رفع الصور الفعلي يحتاج ربطه بالـ API (تخزين الملفات).</p>
+    </div></div>
+  </div>
+</ng-container>
+<div class="empty" *ngIf="!ctx.fields().length">لا توجد ملاعب</div>

@@ -1,0 +1,17 @@
+<app-page-header title="إعدادات المنصة"></app-page-header>
+<div class="row g-3">
+  <div class="col-12 col-lg-6"><div class="card-g">
+    <h3>العمولة والسياسات</h3>
+    <label class="form-label">عمولة الحجز الأونلاين (جنيه ثابت)</label><input type="number" class="form-control mb-2" [(ngModel)]="s.commissionPerBooking">
+    <label class="form-label">أشهر مجانية للملاعب الجديدة</label><input type="number" class="form-control mb-2" [(ngModel)]="s.freeMonths">
+    <label class="form-label">نسبة العربون الافتراضية %</label><input type="number" class="form-control mb-2" [(ngModel)]="s.defaultDepositPercent">
+    <label class="form-label">ساعات الإلغاء المجاني الافتراضية</label><input type="number" class="form-control mb-2" [(ngModel)]="s.defaultCancelHours">
+    <label class="form-label">عدد مرات الغياب قبل الحظر التلقائي</label><input type="number" class="form-control mb-3" [(ngModel)]="s.maxNoShow">
+    <button class="btn-g" (click)="save()">حفظ</button>
+  </div></div>
+  <div class="col-12 col-lg-6"><div class="card-g">
+    <h3>بيانات تجريبية</h3>
+    <p class="muted">البيانات الحالية محفوظة في متصفحك فقط (وضع تجريبي). يمكنك إعادتها للوضع الأصلي.</p>
+    <button class="btn-d" (click)="reset()">إعادة تعيين البيانات التجريبية</button>
+  </div></div>
+</div>

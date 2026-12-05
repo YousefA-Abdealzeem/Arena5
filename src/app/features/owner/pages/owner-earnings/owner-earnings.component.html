@@ -1,0 +1,27 @@
+<app-page-header title="الإيرادات والتقارير"></app-page-header>
+<div class="row g-3 mb-3">
+  <div class="col-6 col-lg-3"><app-stat icon="payments" label="إجمالي الإيراد" [value]="total() | egp"></app-stat></div>
+  <div class="col-6 col-lg-3"><app-stat icon="public" label="أونلاين" [value]="bySource('online') | egp" color="#1d6fa5"></app-stat></div>
+  <div class="col-6 col-lg-3"><app-stat icon="call" label="تليفوني / كاش" [value]="bySource('phone') | egp" color="#f5a623"></app-stat></div>
+  <div class="col-6 col-lg-3"><app-stat icon="account_balance_wallet" label="عمولة المنصة (تقديرية)" [value]="commission() | egp" color="#c0392b"></app-stat></div>
+</div>
+<div class="row g-3">
+  <div class="col-12 col-lg-6"><div class="card-g">
+    <h3>الإيراد آخر 7 أيام</h3>
+    <div class="bar-row" *ngFor="let d of last7()"><span class="bar-label">{{ d.label }}</span><div class="bar"><i [style.width.%]="d.pct"></i></div><span class="bar-val">{{ d.value | egp }}</span></div>
+  </div></div>
+  <div class="col-12 col-lg-6"><div class="card-g">
+    <h3>أكتر الأوقات ازدحامًا</h3>
+    <div class="bar-row" *ngFor="let h of busy()"><span class="bar-label">{{ h.hour | hour }}</span><div class="bar"><i [style.width.%]="h.pct"></i></div><span class="bar-val">{{ h.count }} حجز</span></div>
+    <div class="empty" *ngIf="!busy().length">لا توجد بيانات</div>
+  </div></div>
+  <div class="col-12 col-lg-6"><div class="card-g">
+    <h3>أكتر العملاء حجزًا</h3>
+    <div *ngFor="let c of topClients()" class="d-flex justify-content-between border-top py-2"><span>{{ c.name }}</span><strong>{{ c.count }} حجز</strong></div>
+  </div></div>
+  <div class="col-12 col-lg-6"><div class="card-g">
+    <h3>التحويلات المالية</h3>
+    <div *ngFor="let p of payouts()" class="d-flex justify-content-between border-top py-2"><span>{{ p.date | arDate }} · {{ p.method }}</span><span><strong>{{ p.amount | egp }}</strong> <app-status [value]="p.status"></app-status></span></div>
+    <div class="empty" *ngIf="!payouts().length">لا توجد تحويلات بعد</div>
+  </div></div>
+</div>

@@ -1,0 +1,30 @@
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="text-center mb-3">
+      <img src="assets/logo.svg" width="56" alt="جولنا">
+      <h2 class="mt-2 mb-0">تسجيل الدخول</h2>
+      <p class="muted">جولنا | كل ملاعب الصعيد في مكان واحد</p>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">رقم الموبايل أو الإيميل</label>
+      <input class="form-control" [(ngModel)]="identifier" placeholder="01xxxxxxxxx">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">كلمة السر</label>
+      <input class="form-control" type="password" [(ngModel)]="password" (keyup.enter)="submit()">
+    </div>
+    <div class="text-danger small mb-2" *ngIf="error">{{ error }}</div>
+    <button class="btn-g w-100 justify-content-center" (click)="submit()" [disabled]="loading">دخول</button>
+    <div class="d-flex justify-content-between mt-3 small">
+      <a routerLink="/auth/forgot-password" class="text-primary-g">نسيت كلمة السر؟</a>
+      <a routerLink="/auth/register" class="text-primary-g">إنشاء حساب جديد</a>
+    </div>
+    <div class="demo-box">
+      <strong>حسابات تجريبية</strong> (كلمة السر 123456):<br>
+      <button (click)="fill('01000000001')">لاعب</button>
+      <button (click)="fill('01000000002')">صاحب ملعب</button>
+      <button (click)="fill('01000000000')">Super Admin</button>
+    </div>
+    <div class="text-center mt-3"><a routerLink="/home" class="muted">تصفح الملاعب كزائر ←</a></div>
+  </div>
+</div>

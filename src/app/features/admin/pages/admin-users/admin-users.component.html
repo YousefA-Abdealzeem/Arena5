@@ -1,0 +1,12 @@
+<app-page-header title="المستخدمين"></app-page-header>
+<div class="card-g mb-3"><div class="row g-2">
+  <div class="col-6 col-md-3"><select class="form-select" [(ngModel)]="role"><option value="">كل الأنواع</option><option value="user">لاعبين</option><option value="owner">أصحاب ملاعب</option><option value="admin">إدارة</option></select></div>
+  <div class="col-12 col-md-4"><input class="form-control" placeholder="بحث بالاسم أو الرقم" [(ngModel)]="q"></div>
+</div></div>
+<div class="card-g table-wrap"><table class="table-g">
+  <tr><th>الاسم</th><th>الموبايل</th><th>النوع</th><th>المكان</th><th>مرات الغياب</th><th>الحالة</th><th></th></tr>
+  <tr *ngFor="let u of list()"><td>{{ u.name }}</td><td>{{ u.phone }}</td><td>{{ roleLabel(u.role) }}</td><td>{{ u.city || '—' }}</td><td>{{ u.noShowCount }}</td>
+    <td><app-status [value]="u.status"></app-status></td>
+    <td><button class="btn-d btn-sm2" *ngIf="u.status === 'active' && u.role !== 'admin'" (click)="set(u, 'blocked')">حظر</button>
+        <button class="btn-g btn-sm2" *ngIf="u.status === 'blocked'" (click)="set(u, 'active'); u.noShowCount = 0">فك الحظر</button></td></tr>
+</table></div>

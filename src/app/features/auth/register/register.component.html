@@ -1,0 +1,33 @@
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h2 class="text-center mb-3">إنشاء حساب</h2>
+    <div class="role-pick">
+      <label [class.on]="role === 'user'" (click)="role = 'user'">⚽ لاعب</label>
+      <label [class.on]="role === 'owner'" (click)="role = 'owner'">🏟️ صاحب ملعب</label>
+    </div>
+    <div class="mb-2"><label class="form-label">الاسم</label><input class="form-control" [(ngModel)]="name"></div>
+    <div class="mb-2"><label class="form-label">رقم الموبايل</label><input class="form-control" [(ngModel)]="phone" placeholder="01xxxxxxxxx"></div>
+    <div class="row g-2 mb-2">
+      <div class="col-6">
+        <label class="form-label">المحافظة</label>
+        <select class="form-select" [(ngModel)]="governorate" (ngModelChange)="city = ''">
+          <option value="">اختر</option>
+          <option *ngFor="let g of store.db.governorates" [value]="g.name">{{ g.name }}</option>
+        </select>
+      </div>
+      <div class="col-6">
+        <label class="form-label">المدينة / المركز</label>
+        <select class="form-select" [(ngModel)]="city">
+          <option value="">اختر</option>
+          <option *ngFor="let c of cities()" [value]="c">{{ c }}</option>
+        </select>
+      </div>
+    </div>
+    <div class="mb-2" *ngIf="role === 'owner'"><label class="form-label">اسم الملعب</label><input class="form-control" [(ngModel)]="fieldName"></div>
+    <div class="mb-3"><label class="form-label">كلمة السر</label><input class="form-control" type="password" [(ngModel)]="password"></div>
+    <div class="text-danger small mb-2" *ngIf="error">{{ error }}</div>
+    <button class="btn-g w-100 justify-content-center" (click)="submit()">إنشاء الحساب</button>
+    <p class="muted text-center mt-3 mb-0" *ngIf="role === 'owner'">سيتم مراجعة ملعبك من الإدارة قبل ظهوره للاعبين.</p>
+    <div class="text-center mt-3 small">لديك حساب؟ <a routerLink="/auth/login" class="text-primary-g">تسجيل الدخول</a></div>
+  </div>
+</div>

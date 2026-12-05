@@ -1,0 +1,22 @@
+<app-page-header title="المباريات المفتوحة" subtitle="انضم للاعبين وقسّم تكلفة الملعب">
+  <a routerLink="/home/matches/new" class="btn-g"><span class="material-symbols-outlined">add</span> أنشئ مباراة</a>
+</app-page-header>
+<div class="row g-3">
+  <div class="col-12 col-md-6" *ngFor="let m of list()">
+    <div class="card-g h-100">
+      <div class="d-flex justify-content-between">
+        <a [routerLink]="['/home/matches', m.id]"><h3 class="mb-1">{{ store.fieldName(m.fieldId) }}</h3></a>
+        <app-status [value]="m.status"></app-status>
+      </div>
+      <div class="muted">{{ m.date | arDate }} · {{ m.startHour | hour }} · {{ m.hours }} ساعة</div>
+      <div class="muted mb-2">المستوى: {{ m.level }} · المنظم: {{ m.creatorName }}</div>
+      <div class="progress-g mb-1"><i [style.width.%]="m.players.length / m.needed * 100"></i></div>
+      <div class="d-flex justify-content-between align-items-center">
+        <span>{{ m.players.length }} / {{ m.needed }} لاعب · <strong>{{ m.pricePerPlayer | egp }}</strong> للاعب</span>
+        <button class="btn-g btn-sm2" *ngIf="m.status === 'open' && !joined(m)" (click)="join(m)">انضم</button>
+        <span class="pill" *ngIf="joined(m)">أنت منضم</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="empty" *ngIf="!list().length">لا توجد مباريات مفتوحة</div>

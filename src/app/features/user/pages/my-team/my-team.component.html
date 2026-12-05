@@ -1,0 +1,18 @@
+<app-page-header title="فريقي" subtitle="أدر قائمة لاعبيك"></app-page-header>
+<div class="card-g mb-3" style="max-width:520px">
+  <h3>إنشاء فريق جديد</h3>
+  <div class="d-flex gap-2"><input class="form-control" placeholder="اسم الفريق" [(ngModel)]="newName"><button class="btn-g" (click)="create()">إنشاء</button></div>
+</div>
+<div class="card-g mb-3" *ngFor="let t of teams()">
+  <div class="d-flex justify-content-between"><h3>{{ t.name }}</h3><button class="btn-d btn-sm2" (click)="remove(t)">حذف الفريق</button></div>
+  <div class="table-wrap"><table class="table-g">
+    <tr><th>اللاعب</th><th>المركز</th><th></th></tr>
+    <tr *ngFor="let m of t.members; let i = index"><td>{{ m.name }}</td><td>{{ m.position }}</td><td><button class="btn-d btn-sm2" (click)="removeMember(t, i)">✕</button></td></tr>
+  </table></div>
+  <div class="d-flex gap-2 mt-2 flex-wrap">
+    <input class="form-control" style="max-width:200px" placeholder="اسم اللاعب" [(ngModel)]="mName">
+    <select class="form-select" style="max-width:140px" [(ngModel)]="mPos"><option>حارس</option><option>مدافع</option><option>وسط</option><option>مهاجم</option></select>
+    <button class="btn-o" (click)="addMember(t)">إضافة</button>
+  </div>
+</div>
+<div class="empty" *ngIf="!teams().length">ليس لديك فرق بعد</div>

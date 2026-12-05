@@ -1,0 +1,19 @@
+<app-page-header title="الملاعب"></app-page-header>
+<div class="card-g mb-3"><div class="row g-2">
+  <div class="col-6 col-md-3"><select class="form-select" [(ngModel)]="gov"><option value="">كل المحافظات</option><option *ngFor="let g of store.db.governorates" [value]="g.name">{{ g.name }}</option></select></div>
+  <div class="col-6 col-md-3"><select class="form-select" [(ngModel)]="status"><option value="">كل الحالات</option><option value="approved">معتمد</option><option value="pending">قيد المراجعة</option><option value="suspended">موقوف</option><option value="rejected">مرفوض</option></select></div>
+  <div class="col-12 col-md-4"><input class="form-control" placeholder="بحث بالاسم" [(ngModel)]="q"></div>
+</div></div>
+<div class="card-g table-wrap"><table class="table-g">
+  <tr><th>الملعب</th><th>المكان</th><th>المالك</th><th>السعر</th><th>الحالة</th><th>موثّق</th><th>مميز</th><th></th></tr>
+  <tr *ngFor="let f of list()">
+    <td><strong>{{ f.name }}</strong><div class="muted">{{ f.size }}</div></td><td>{{ f.city }}، {{ f.governorate }}</td><td>{{ ownerName(f) }}</td>
+    <td>{{ f.priceDay | egp }} / {{ f.priceNight | egp }}</td><td><app-status [value]="f.status"></app-status></td>
+    <td><input type="checkbox" [(ngModel)]="f.verified" (ngModelChange)="store.save()"></td>
+    <td><input type="checkbox" [(ngModel)]="f.featured" (ngModelChange)="store.save()"></td>
+    <td class="text-nowrap">
+      <button class="btn-d btn-sm2" *ngIf="f.status === 'approved'" (click)="set(f, 'suspended')">إيقاف</button>
+      <button class="btn-g btn-sm2" *ngIf="f.status !== 'approved'" (click)="set(f, 'approved')">تفعيل</button>
+    </td>
+  </tr>
+</table></div>

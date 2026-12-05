@@ -1,0 +1,44 @@
+<div class="ball-loader" [class.ind]="indeterminate" [style.width.px]="size"
+     role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"
+     [attr.aria-valuenow]="indeterminate ? null : p">
+  <div class="ambient" aria-hidden="true"></div>
+  <svg viewBox="0 0 120 120" [attr.width]="size" [attr.height]="size" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath [id]="uid + 'c'"><circle cx="60" cy="60" r="51"/></clipPath>
+      <linearGradient [id]="uid + 'l'" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#E4FF9A"/><stop offset=".12" stop-color="#B7FF32"/><stop offset="1" stop-color="#2E9A12"/>
+      </linearGradient>
+      <radialGradient [id]="uid + 'g'" cx=".38" cy=".3" r=".85">
+        <stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".6" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#B7FF32" stop-opacity=".10"/>
+      </radialGradient>
+      <radialGradient [id]="uid + 'a'" cx=".5" cy=".5" r=".5">
+        <stop offset=".6" stop-color="#B7FF32" stop-opacity=".55"/><stop offset="1" stop-color="#B7FF32" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient [id]="uid + 'r'" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".5" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#B7FF32" stop-opacity=".7"/>
+      </linearGradient>
+    </defs>
+
+    <circle class="halo" cx="60" cy="60" r="58" [attr.fill]="'url(#' + uid + 'a)'" [style.opacity]="indeterminate ? null : glow"/>
+    <circle cx="60" cy="60" r="51" [attr.fill]="'url(#' + uid + 'g)'"/>
+
+    <g [attr.clip-path]="'url(#' + uid + 'c)'">
+      <g class="level" [style.transform]="indeterminate ? null : level">
+        <path class="wave w2" [attr.d]="g.wave2" [attr.fill]="'url(#' + uid + 'l)'"/>
+        <path class="wave w1" [attr.d]="g.wave1" [attr.fill]="'url(#' + uid + 'l)'"/>
+        <g class="bubbles">
+          <circle *ngFor="let b of bubbles" class="bubble" [attr.cx]="b[0]" cy="108" [attr.r]="b[1]"
+                  [style.animationDuration.s]="b[2]" [style.animationDelay.s]="b[3]"/>
+        </g>
+      </g>
+      <path class="pent" [attr.d]="g.pentagons"/>
+      <path class="seam" [attr.d]="g.seams"/>
+    </g>
+
+    <circle cx="60" cy="60" r="51" fill="none" [attr.stroke]="'url(#' + uid + 'r)'" stroke-width="2.2"/>
+    <path class="shine" d="M24 42 A40 40 0 0 1 50 21"/>
+    <ellipse class="dot" cx="31" cy="35" rx="3" ry="2" transform="rotate(-38 31 35)"/>
+    <path class="shine2" d="M92 78 A38 38 0 0 1 74 98"/>
+  </svg>
+  <div class="label" dir="ltr" *ngIf="label">{{ label }}</div>
+</div>

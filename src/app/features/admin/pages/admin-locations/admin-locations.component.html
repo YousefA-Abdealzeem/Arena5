@@ -1,0 +1,10 @@
+<app-page-header title="المحافظات والمدن" subtitle="تحكم في المناطق المتاحة على المنصة"></app-page-header>
+<div class="card-g mb-3"><div class="d-flex gap-2"><input class="form-control" style="max-width:260px" placeholder="محافظة جديدة" [(ngModel)]="newGov"><button class="btn-g" (click)="addGov()">إضافة</button></div></div>
+<div class="card-g mb-3" *ngFor="let g of store.db.governorates">
+  <div class="d-flex justify-content-between align-items-center">
+    <h3 class="mb-0">{{ g.name }} <small class="muted">({{ count(g) }} ملعب)</small></h3>
+    <label><input type="checkbox" [(ngModel)]="g.active" (ngModelChange)="store.save()"> مفعّلة</label>
+  </div>
+  <div class="pill-list my-2"><span class="pill" *ngFor="let c of g.cities">{{ c }} <a style="cursor:pointer" (click)="removeCity(g, c)">✕</a></span></div>
+  <div class="d-flex gap-2"><input class="form-control" style="max-width:220px" placeholder="مدينة / مركز جديد" [(ngModel)]="cityInput[g.id]"><button class="btn-o btn-sm2" (click)="addCity(g)">إضافة</button></div>
+</div>

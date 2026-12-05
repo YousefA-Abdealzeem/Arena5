@@ -1,0 +1,14 @@
+<app-page-header title="الملاعب" subtitle="اختر الملعب المناسب لك"></app-page-header>
+<div class="card-g mb-3">
+  <div class="row g-2">
+    <div class="col-6 col-md-3"><select class="form-select" [(ngModel)]="gov" (ngModelChange)="city = ''"><option value="">كل المحافظات</option><option *ngFor="let g of store.db.governorates" [value]="g.name">{{ g.name }}</option></select></div>
+    <div class="col-6 col-md-3"><select class="form-select" [(ngModel)]="city"><option value="">كل المدن</option><option *ngFor="let c of cities()" [value]="c">{{ c }}</option></select></div>
+    <div class="col-6 col-md-2"><select class="form-select" [(ngModel)]="size"><option value="">كل الأحجام</option><option>5x5</option><option>6x6</option><option>7x7</option><option>11x11</option></select></div>
+    <div class="col-6 col-md-2"><select class="form-select" [(ngModel)]="sort"><option value="rating">الأعلى تقييمًا</option><option value="price">الأقل سعرًا</option></select></div>
+    <div class="col-12 col-md-2"><input class="form-control" placeholder="ابحث بالاسم" [(ngModel)]="q"></div>
+  </div>
+</div>
+<div class="row g-3">
+  <div class="col-12 col-sm-6 col-lg-4" *ngFor="let f of list()"><app-field-card [field]="f"></app-field-card></div>
+</div>
+<div class="empty" *ngIf="!list().length">لا توجد ملاعب مطابقة للبحث</div>

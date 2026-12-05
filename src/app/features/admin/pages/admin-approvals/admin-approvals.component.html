@@ -1,0 +1,18 @@
+<app-page-header title="طلبات تسجيل الملاعب" subtitle="وافق أو ارفض الملاعب الجديدة"></app-page-header>
+<div class="card-g mb-3" *ngFor="let f of pending()">
+  <div class="d-flex justify-content-between flex-wrap gap-2">
+    <div><h3 class="mb-1">{{ f.name }}</h3><div class="muted">{{ f.city }}، {{ f.governorate }} · {{ f.size }} · المالك: {{ owner(f)?.name }} ({{ owner(f)?.phone }})</div></div>
+    <div class="d-flex gap-2 align-items-start">
+      <button class="btn-g" (click)="set(f, 'approved')">موافقة</button>
+      <button class="btn-d" (click)="set(f, 'rejected')">رفض</button>
+    </div>
+  </div>
+</div>
+<div class="empty" *ngIf="!pending().length">لا توجد طلبات معلّقة 🎉</div>
+<div class="card-g mt-3" *ngIf="docs().length">
+  <h3>مستندات التوثيق للمراجعة</h3>
+  <div *ngFor="let d of docs()" class="d-flex justify-content-between align-items-center border-top py-2">
+    <span>{{ d.owner }} — {{ d.doc.type }} ({{ d.doc.fileName }})</span>
+    <button class="btn-g btn-sm2" (click)="approveDoc(d.doc)">اعتماد</button>
+  </div>
+</div>

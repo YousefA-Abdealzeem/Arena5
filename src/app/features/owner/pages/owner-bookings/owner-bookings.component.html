@@ -1,0 +1,27 @@
+<app-page-header title="الحجوزات" subtitle="تأكيد وإلغاء وتسجيل الحضور"></app-page-header>
+<div class="card-g mb-3"><div class="row g-2">
+  <div class="col-6 col-md-3"><select class="form-select" [(ngModel)]="status"><option value="">كل الحالات</option><option value="pending">قيد التأكيد</option><option value="confirmed">مؤكد</option><option value="completed">تم اللعب</option><option value="noshow">لم يحضر</option><option value="cancelled">ملغي</option></select></div>
+  <div class="col-6 col-md-3"><input type="date" class="form-control" [(ngModel)]="date"></div>
+  <div class="col-12 col-md-4"><input class="form-control" placeholder="بحث بالاسم أو الرقم" [(ngModel)]="q"></div>
+  <div class="col-12 col-md-2"><button class="btn-o w-100 justify-content-center" (click)="status = ''; date = ''; q = ''">مسح</button></div>
+</div></div>
+<div class="card-g table-wrap">
+  <table class="table-g">
+    <tr><th>العميل</th><th>الملعب</th><th>الموعد</th><th>المبلغ</th><th>النوع</th><th>الحالة</th><th>إجراءات</th></tr>
+    <tr *ngFor="let b of list()">
+      <td>{{ b.userName }}<div class="muted">{{ b.phone }} <span *ngIf="noShows(b) > 0" class="badge text-bg-danger">غاب {{ noShows(b) }} مرة</span></div></td>
+      <td>{{ store.fieldName(b.fieldId) }}</td>
+      <td>{{ b.date | arDate }}<div class="muted">{{ b.startHour | hour }} ({{ b.hours }}س)</div></td>
+      <td>{{ b.total | egp }}<div class="muted">عربون {{ b.deposit | egp }}</div></td>
+      <td><app-status [value]="b.source"></app-status></td>
+      <td><app-status [value]="b.status"></app-status></td>
+      <td class="text-nowrap">
+        <button class="btn-g btn-sm2" *ngIf="b.status === 'pending'" (click)="set(b, 'confirmed')">تأكيد</button>
+        <button class="btn-o btn-sm2" *ngIf="b.status === 'confirmed'" (click)="set(b, 'completed')">حضر</button>
+        <button class="btn-d btn-sm2" *ngIf="b.status === 'confirmed'" (click)="set(b, 'noshow')">لم يحضر</button>
+        <button class="btn-d btn-sm2" *ngIf="b.status === 'pending' || b.status === 'confirmed'" (click)="set(b, 'cancelled')">إلغاء</button>
+      </td>
+    </tr>
+  </table>
+  <div class="empty" *ngIf="!list().length">لا توجد حجوزات مطابقة</div>
+</div>

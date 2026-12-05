@@ -1,0 +1,184 @@
+<!-- HERO SECTION -->
+<section class="hero fullbleed">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="hero-badge" role="status"><i></i> {{ i18n.t('heroBadge') }} • {{ store.approvedFields().length }}+ {{ i18n.t('pitchesAvail') }}</span>
+      <h1>{{ i18n.t('heroHeadline') }}</h1>
+      <p class="lead">{{ i18n.t('heroDesc') }}</p>
+      <div class="cta">
+        <a routerLink="/home/fields" class="btn-g btn-nav"><span class="material-symbols-outlined">stadium</span> {{ i18n.t('heroPrimaryCta') }}</a>
+        <a routerLink="/home/matches" class="btn-o btn-nav"><span class="material-symbols-outlined">group_add</span> {{ i18n.t('heroSecondaryCta') }}</a>
+      </div>
+    </div>
+
+    <!-- SMART LOCATION SEARCH BAR -->
+    <form class="search" (ngSubmit)="search()">
+      <div class="s-col s-4">
+        <label class="form-label" for="gov">{{ i18n.t('searchLabelPitch') }}</label>
+        <div class="with-ico"><span class="material-symbols-outlined">search</span>
+          <select id="gov" name="gov" class="form-select" [(ngModel)]="gov" (ngModelChange)="city = ''">
+            <option value="">{{ i18n.t('govAll') }}</option>
+            <option *ngFor="let g of govs()" [value]="g.name">{{ g.name }}</option>
+          </select>
+        </div>
+      </div>
+      <div class="s-col s-3">
+        <label class="form-label" for="city">{{ i18n.t('searchLabelCity') }}</label>
+        <select id="city" name="city" class="form-select" [(ngModel)]="city">
+          <option value="">{{ i18n.t('cityAll') }}</option>
+          <option *ngFor="let c of cities()" [value]="c">{{ c }}</option>
+        </select>
+      </div>
+      <div class="s-col s-3">
+        <label class="form-label" for="date">{{ i18n.t('searchLabelDate') }}</label>
+        <input id="date" name="date" type="date" class="form-control" [(ngModel)]="date">
+      </div>
+      <div class="s-col s-2">
+        <button type="submit" class="btn-g w-100 justify-content-center" style="padding:.75rem 1rem"><span class="material-symbols-outlined">tune</span> {{ i18n.t('searchBtn') }}</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- PLATFORM STATISTICS -->
+<section class="stats-band fullbleed">
+  <div class="wrap stats-grid">
+    <div><b class="hl"><bdi>{{ store.approvedFields().length }}+</bdi></b><span>{{ i18n.t('statPitches') }}</span></div>
+    <div><b>{{ store.db.users.length }}</b><span>{{ i18n.t('statPlayers') }}</span></div>
+    <div><b>{{ store.db.matches.length }}</b><span>{{ i18n.t('statMatches') }}</span></div>
+    <div><b class="hl">{{ govs().length }}</b><span>{{ i18n.t('statGovs') }}</span></div>
+  </div>
+</section>
+
+<!-- FEATURED PITCHES -->
+<section id="pitches" class="block">
+  <div class="sec-head">
+    <div><h2>{{ i18n.t('pitchesTitle') }}</h2><p>{{ i18n.t('pitchesSubtitle') }}</p></div>
+    <a routerLink="/home/fields" class="count-badge">{{ store.approvedFields().length }} {{ i18n.t('pitchesAvail') }}</a>
+  </div>
+  <div class="row g-4">
+    <div class="col-12 col-md-6 col-lg-4" *ngFor="let f of featured()"><app-field-card [field]="f"></app-field-card></div>
+  </div>
+</section>
+
+<!-- MATCHES LOOKING FOR PLAYERS -->
+<section id="matches" class="band-full fullbleed looking-for-players">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2>{{ i18n.t('matchesTitle') }}</h2><p>{{ i18n.t('matchesSubtitle') }}</p></div>
+      <a routerLink="/home/matches/new" class="btn-o btn-nav"><span class="material-symbols-outlined">add_circle</span> {{ i18n.t('createMatchBtn') }}</a>
+    </div>
+    <div class="row g-4">
+      <div class="col-12 col-md-6 col-lg-4" *ngFor="let m of matches()">
+        <a [routerLink]="['/home/matches', m.id]" class="match-card">
+          <div class="d-flex justify-content-between align-items-start gap-2">
+            <strong>{{ store.fieldName(m.fieldId) }}</strong>
+            <span class="pill">{{ m.players.length }}/{{ m.needed }}</span>
+          </div>
+          <div class="muted"><span class="material-symbols-outlined">schedule</span> {{ m.date | arDate }} · {{ m.startHour | hour }}</div>
+          <div class="progress-g"><i [style.width.%]="m.needed ? m.players.length / m.needed * 100 : 0"></i></div>
+        </a>
+      </div>
+    </div>
+    <div class="empty" *ngIf="!matches().length">{{ i18n.t('noMatches') }}</div>
+  </div>
+</section>
+
+<!-- POPULAR LOCATIONS -->
+<section id="locations" class="block">
+  <div class="sec-head"><div><h2>{{ i18n.t('locationsTitle') }}</h2><p>{{ i18n.t('locationsSubtitle') }}</p></div></div>
+  <div class="gov-grid">
+    <button type="button" class="gov-card" *ngFor="let g of govs()" (click)="byGov(g.name)">
+      <span class="material-symbols-outlined">{{ govIcon(g.name) }}</span>
+      <div><h3>{{ g.name }}</h3><p>{{ govCount(g.name) }} {{ i18n.t('pitchWord') }}</p></div>
+    </button>
+  </div>
+</section>
+
+<!-- UPCOMING TOURNAMENTS -->
+<section id="tournaments" class="band-full fullbleed" *ngIf="tournaments().length">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>{{ i18n.t('tournamentsTitle') }}</h2><p>{{ i18n.t('tournamentsSubtitle') }}</p></div></div>
+    <div class="row g-4">
+      <div class="col-12 col-lg-6" *ngFor="let t of tournaments(); let i = index">
+        <article class="t-card">
+          <div class="t-cover">
+            <span class="material-symbols-outlined">emoji_events</span>
+            <span class="t-badge" [class.warn]="t.status !== 'registration' || spotsLeft(t) <= 3">
+              {{ t.status === 'registration' && spotsLeft(t) > 3 ? i18n.t('regOpen') : i18n.t('spotsLeft') + ' ' + spotsLeft(t) }}
+            </span>
+          </div>
+          <div class="t-body">
+            <div>
+              <h3>{{ t.name }}</h3>
+              <p class="muted mb-0">{{ store.fieldName(t.fieldId) }} • {{ t.maxTeams }} {{ i18n.t('teamsWord') }}</p>
+            </div>
+            <div class="t-stats">
+              <div><span>{{ i18n.t('prizeLabel') }}</span><b class="hl">{{ t.prize }}</b></div>
+              <div><span>{{ i18n.t('entryLabel') }}</span><b>{{ t.fee | egp }}</b></div>
+            </div>
+            <a [routerLink]="['/home/tournaments', t.id]" class="w-100 justify-content-center" [class.btn-g]="i === 0" [class.btn-o]="i !== 0">{{ i18n.t('registerTeamBtn') }}</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works" class="block how-it-works">
+  <div class="how-inner">
+
+    <div class="sec-head">
+      <div>
+        <h2>{{ i18n.t('howTitle') }}</h2>
+        <p>{{ i18n.t('howSubtitle') }}</p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-12 col-md-4">
+        <div class="step-card">
+          <span class="step-ico"><span class="material-symbols-outlined">search</span></span>
+          <h3>{{ i18n.t('step1Title') }}</h3>
+          <p>{{ i18n.t('step1Desc') }}</p>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="step-card">
+          <span class="step-ico"><span class="material-symbols-outlined">payments</span></span>
+          <h3>{{ i18n.t('step2Title') }}</h3>
+          <p>{{ i18n.t('step2Desc') }}</p>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="step-card">
+          <span class="step-ico"><span class="material-symbols-outlined">emoji_events</span></span>
+          <h3>{{ i18n.t('step3Title') }}</h3>
+          <p>{{ i18n.t('step3Desc') }}</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="band-full fullbleed last">
+  <div class="wrap">
+    <h2 class="t-title">{{ i18n.t('testimonialsTitle') }}</h2>
+    <div class="row g-4">
+      <div class="col-12 col-md-4" *ngFor="let n of ['1','2','3']; let i = index">
+        <article class="quote">
+          <p>{{ i18n.t('test' + n + 'Text') }}</p>
+          <div class="who">
+            <div><b>{{ i18n.t('test' + n + 'Name') }}</b><span>{{ i18n.t('test' + n + 'Role') }}</span></div>
+            <span class="stars">{{ i === 1 ? '4.9' : '5.0' }} ★</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>

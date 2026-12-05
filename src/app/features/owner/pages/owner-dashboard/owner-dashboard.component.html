@@ -1,0 +1,42 @@
+<app-page-header title="الرئيسية" subtitle="ملخص شغلك النهارده">
+  <button class="btn-g" (click)="ctx.openPhone()"><span class="material-symbols-outlined">add_call</span> حجز تليفوني</button>
+</app-page-header>
+<div class="row g-3 mb-3">
+  <div class="col-6 col-lg-3"><app-stat icon="event" label="حجوزات اليوم" [value]="today().length"></app-stat></div>
+  <div class="col-6 col-lg-3"><app-stat icon="payments" label="إيراد اليوم" [value]="store.revenue(today()) | egp" color="#1d6fa5"></app-stat></div>
+  <div class="col-6 col-lg-3"><app-stat icon="schedule" label="ساعات فاضية اليوم" [value]="freeToday()" color="#f5a623"></app-stat></div>
+  <div class="col-6 col-lg-3"><app-stat icon="pending_actions" label="حجوزات تنتظر التأكيد" [value]="pending()" color="#c0392b"></app-stat></div>
+</div>
+<div class="row g-3">
+  <div class="col-12 col-lg-8">
+    <div class="card-g">
+      <h3>حجوزات اليوم</h3>
+      <div class="table-wrap"><table class="table-g">
+        <tr><th>الساعة</th><th>الملعب</th><th>العميل</th><th>النوع</th><th>الحالة</th><th></th></tr>
+        <tr *ngFor="let b of today()">
+          <td>{{ b.startHour | hour }} ({{ b.hours }}س)</td><td>{{ store.fieldName(b.fieldId) }}</td><td>{{ b.userName }}</td>
+          <td><app-status [value]="b.source"></app-status></td><td><app-status [value]="b.status"></app-status></td>
+          <td class="text-nowrap">
+            <button class="btn-g btn-sm2" *ngIf="b.status === 'pending'" (click)="store.setBookingStatus(b.id, 'confirmed')">تأكيد</button>
+            <button class="btn-o btn-sm2" *ngIf="b.status === 'confirmed'" (click)="store.setBookingStatus(b.id, 'completed')">حضر</button>
+            <button class="btn-d btn-sm2" *ngIf="b.status === 'confirmed'" (click)="store.setBookingStatus(b.id, 'noshow')">غاب</button>
+          </td>
+        </tr>
+      </table></div>
+      <div class="empty" *ngIf="!today().length">لا توجد حجوزات اليوم</div>
+    </div>
+  </div>
+  <div class="col-12 col-lg-4">
+    <div class="card-g mb-3">
+      <h3>الساعات الفاضية اليوم</h3>
+      <div *ngFor="let f of ctx.fields()" class="d-flex justify-content-between align-items-center border-top py-2">
+        <span>{{ f.name }}</span><strong>{{ store.freeHoursCount(f, todayDate) }} ساعة</strong>
+      </div>
+      <a routerLink="/owner/offers" class="btn-o w-100 justify-content-center mt-2">اعمل عرض لملء الفراغ</a>
+    </div>
+    <div class="card-g">
+      <h3>إشعارات</h3>
+      <div class="muted" *ngFor="let n of notes()">• {{ n }}</div>
+    </div>
+  </div>
+</div>

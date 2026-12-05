@@ -1,0 +1,61 @@
+/* Hero Section */
+/* --------------- */
+.hero {
+  background:
+    linear-gradient(to top, var(--bg) 0%, rgba(8,11,10,.8) 45%, rgba(8,11,10,.4) 100%),
+    url("/assets/football-hero.png") center / cover no-repeat,
+    var(--bg);
+}
+.hero::before { display: none; }
+
+/* ---------------------- */
+/* looking-for-players */
+/* ---------------------- */
+.looking-for-players {
+    background:
+        linear-gradient(to top, var(--bg) 0%, rgba(8,11,10,.8) 45%, rgba(8,11,10,.4) 100%),
+        url("/assets/main1.png") fixed no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+/* ---------------------- */
+/* how-it-works */
+/* ---------------------- */
+.how-it-works {
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(8, 11, 10, 0.98) 0%,
+            rgba(8, 11, 10, 0.82) 45%,
+            rgba(8, 11, 10, 0.65) 100%
+        ),
+        url("/assets/main2.png") center center / cover no-repeat;
+
+    background-attachment: fixed;
+
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+.how-inner {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: 40px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+    .how-inner {
+        padding-inline: 20px;
+    }
+}

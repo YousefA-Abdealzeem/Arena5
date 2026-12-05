@@ -1,0 +1,38 @@
+<ng-container *ngIf="t as tr; else nf">
+  <app-page-header [title]="'🏆 ' + tr.name" [subtitle]="store.fieldName(tr.fieldId) + ' · يبدأ ' + (tr.startDate | arDate)"></app-page-header>
+  <div class="row g-3">
+    <div class="col-12 col-lg-5">
+      <div class="card-g mb-3">
+        <div class="d-flex justify-content-between"><span>الحالة</span><app-status [value]="tr.status"></app-status></div>
+        <div class="d-flex justify-content-between"><span>رسوم الاشتراك</span><strong>{{ tr.fee | egp }}</strong></div>
+        <div class="d-flex justify-content-between"><span>الجائزة</span><strong>{{ tr.prize }}</strong></div>
+        <div class="d-flex justify-content-between"><span>الفرق</span><strong>{{ tr.teams.length }} / {{ tr.maxTeams }}</strong></div>
+        <hr>
+        <ng-container *ngIf="tr.status === 'registration'">
+          <ng-container *ngIf="myTeams().length; else noTeam">
+            <select class="form-select mb-2" [(ngModel)]="teamId"><option value="">اختر فريقك</option><option *ngFor="let m of myTeams()" [value]="m.id">{{ m.name }}</option></select>
+            <button class="btn-g w-100 justify-content-center" (click)="register(tr)" [disabled]="!teamId || tr.teams.length >= tr.maxTeams">سجّل الفريق ({{ tr.fee | egp }})</button>
+          </ng-container>
+          <ng-template #noTeam><a routerLink="/home/my-team" class="btn-o w-100 justify-content-center">أنشئ فريقك أولًا</a></ng-template>
+        </ng-container>
+      </div>
+      <div class="card-g"><h3>الفرق المسجلة</h3><div class="pill-list"><span class="pill" *ngFor="let x of tr.teams">{{ x.name }}</span></div></div>
+    </div>
+    <div class="col-12 col-lg-7">
+      <div class="card-g mb-3">
+        <h3>المباريات</h3>
+        <div *ngFor="let f of tr.fixtures" class="d-flex justify-content-between border-top py-2">
+          <span class="muted">{{ f.round }}</span>
+          <strong>{{ f.teamA }} {{ f.scoreA === null ? '' : f.scoreA }} - {{ f.scoreB === null ? '' : f.scoreB }} {{ f.teamB }}</strong>
+        </div>
+        <div class="empty" *ngIf="!tr.fixtures.length">سيتم نشر الجدول بعد إغلاق التسجيل</div>
+      </div>
+      <div class="card-g table-wrap" *ngIf="tr.fixtures.length">
+        <h3>الترتيب</h3>
+        <table class="table-g"><tr><th>الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th>له</th><th>عليه</th><th>نقاط</th></tr>
+          <tr *ngFor="let r of store.standings(tr)"><td>{{ r.team }}</td><td>{{ r.p }}</td><td>{{ r.w }}</td><td>{{ r.d }}</td><td>{{ r.l }}</td><td>{{ r.gf }}</td><td>{{ r.ga }}</td><td><strong>{{ r.pts }}</strong></td></tr></table>
+      </div>
+    </div>
+  </div>
+</ng-container>
+<ng-template #nf><div class="empty">البطولة غير موجودة</div></ng-template>

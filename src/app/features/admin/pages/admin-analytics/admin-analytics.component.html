@@ -1,0 +1,11 @@
+<app-page-header title="التحليلات"></app-page-header>
+<div class="row g-3">
+  <div class="col-12 col-lg-6"><div class="card-g"><h3>الحجوزات حسب المحافظة</h3>
+    <div class="bar-row" *ngFor="let r of byGov()"><span class="bar-label">{{ r.label }}</span><div class="bar"><i [style.width.%]="r.pct"></i></div><span class="bar-val">{{ r.value }}</span></div></div></div>
+  <div class="col-12 col-lg-6"><div class="card-g"><h3>أكثر الملاعب حجزًا</h3>
+    <div class="bar-row" *ngFor="let r of byField()"><span class="bar-label">{{ r.label }}</span><div class="bar"><i [style.width.%]="r.pct"></i></div><span class="bar-val">{{ r.value }}</span></div></div></div>
+  <div class="col-12 col-lg-6"><div class="card-g"><h3>حالات الحجوزات</h3>
+    <div class="bar-row" *ngFor="let r of byStatus()"><span class="bar-label">{{ r.label }}</span><div class="bar"><i [style.width.%]="r.pct"></i></div><span class="bar-val">{{ r.value }}</span></div></div></div>
+  <div class="col-12 col-lg-6"><div class="card-g"><h3>أونلاين مقابل تليفوني</h3>
+    <div class="bar-row" *ngFor="let r of bySource()"><span class="bar-label">{{ r.label }}</span><div class="bar"><i [style.width.%]="r.pct"></i></div><span class="bar-val">{{ r.value }}</span></div></div></div>
+</div>

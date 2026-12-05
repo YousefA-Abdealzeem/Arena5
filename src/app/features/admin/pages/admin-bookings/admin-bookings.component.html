@@ -1,0 +1,9 @@
+<app-page-header title="الحجوزات" subtitle="متابعة كل حجوزات المنصة"></app-page-header>
+<div class="card-g mb-3"><div class="row g-2">
+  <div class="col-6 col-md-3"><select class="form-select" [(ngModel)]="status"><option value="">كل الحالات</option><option value="pending">قيد التأكيد</option><option value="confirmed">مؤكد</option><option value="completed">تم اللعب</option><option value="noshow">لم يحضر</option><option value="cancelled">ملغي</option></select></div>
+  <div class="col-6 col-md-3"><select class="form-select" [(ngModel)]="source"><option value="">أونلاين وتليفوني</option><option value="online">أونلاين</option><option value="phone">تليفوني</option></select></div>
+</div></div>
+<div class="card-g table-wrap"><table class="table-g">
+  <tr><th>العميل</th><th>الملعب</th><th>الموعد</th><th>المبلغ</th><th>النوع</th><th>الحالة</th></tr>
+  <tr *ngFor="let b of list()"><td>{{ b.userName }}<div class="muted">{{ b.phone }}</div></td><td>{{ store.fieldName(b.fieldId) }}</td><td>{{ b.date }} · {{ b.startHour | hour }}</td><td>{{ b.total | egp }}</td><td><app-status [value]="b.source"></app-status></td><td><app-status [value]="b.status"></app-status></td></tr>
+</table></div>

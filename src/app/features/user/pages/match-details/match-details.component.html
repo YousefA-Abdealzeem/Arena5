@@ -1,0 +1,27 @@
+<ng-container *ngIf="match as m; else nf">
+  <app-page-header [title]="'مباراة في ' + store.fieldName(m.fieldId)" [subtitle]="(m.date | arDate) + ' · ' + (m.startHour | hour)"></app-page-header>
+  <div class="row g-3">
+    <div class="col-12 col-lg-7">
+      <div class="card-g">
+        <h3>اللاعبون ({{ m.players.length }}/{{ m.needed }})</h3>
+        <div class="progress-g mb-3"><i [style.width.%]="m.players.length / m.needed * 100"></i></div>
+        <div class="pill-list"><span class="pill" *ngFor="let p of m.players">{{ p.name }}</span></div>
+        <p class="muted mt-3 mb-0" *ngIf="m.note">ملاحظة: {{ m.note }}</p>
+      </div>
+    </div>
+    <div class="col-12 col-lg-5">
+      <div class="card-g">
+        <div class="d-flex justify-content-between"><span>المستوى</span><strong>{{ m.level }}</strong></div>
+        <div class="d-flex justify-content-between"><span>المدة</span><strong>{{ m.hours }} ساعة</strong></div>
+        <div class="d-flex justify-content-between"><span>المنظم</span><strong>{{ m.creatorName }}</strong></div>
+        <div class="d-flex justify-content-between"><span>التكلفة للاعب</span><strong class="text-primary-g">{{ m.pricePerPlayer | egp }}</strong></div>
+        <hr>
+        <button class="btn-g w-100 justify-content-center" *ngIf="!joined(m) && m.status === 'open'" (click)="join(m)">انضم للمباراة</button>
+        <button class="btn-d w-100" *ngIf="joined(m) && m.creatorId !== auth.currentUser?.id" (click)="leave(m)">انسحاب</button>
+        <app-status [value]="m.status"></app-status>
+        <a class="btn-o btn-sm2 mt-2" [routerLink]="['/home/fields', m.fieldId]">تفاصيل الملعب</a>
+      </div>
+    </div>
+  </div>
+</ng-container>
+<ng-template #nf><div class="empty">المباراة غير موجودة</div></ng-template>

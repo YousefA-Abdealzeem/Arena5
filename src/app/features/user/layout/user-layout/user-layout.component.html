@@ -1,0 +1,80 @@
+<!-- Top Navigation Shell -->
+<header class="u-nav">
+  <div class="inner">
+    <a routerLink="/home" class="brand" [attr.aria-label]="i18n.t('brand')">
+      <span class="brand-mark"><span class="material-symbols-outlined">sports_soccer</span></span>
+      <span class="brand-text"><b>{{ i18n.t('brand') }}</b><small>{{ i18n.t('brandTag') }}</small></span>
+    </a>
+
+    <nav class="links" [attr.aria-label]="i18n.t('mainNavAria')" (mouseleave)="leave()">
+      <span class="glass" [class.on]="ind.show" [style.width.px]="ind.w" [style.transform]="'translateX(' + ind.x + 'px)'" aria-hidden="true"></span>
+        <a #lnk *ngFor="let it of items; let i = index" [routerLink]="it.path" [fragment]="it.fragment"
+          [class.lit]="isLit(i)" (mouseenter)="over(i)" (focus)="over(i)" (blur)="leave()">{{ i18n.t(it.key) }}</a>
+    </nav>
+
+    <div class="u-actions">
+      <button type="button" class="lang-btn" (click)="toggleLang()" [attr.aria-label]="i18n.t('langAria')">
+        <span class="material-symbols-outlined">translate</span><span>{{ i18n.t('langLabel') }}</span>
+      </button>
+
+      <div class="user-menu" *ngIf="auth.currentUser as u; else guest">
+        <button type="button" class="avatar-btn" (click)="menuOpen = !menuOpen" [attr.aria-expanded]="menuOpen" aria-haspopup="menu">
+          <span class="av">{{ initial(u.name) }}</span>
+          <span class="material-symbols-outlined chev" [class.up]="menuOpen">expand_more</span>
+        </button>
+        <div class="dropdown" *ngIf="menuOpen" role="menu">
+          <div class="dd-head"><b>{{ u.name }}</b><small>{{ u.phone }}</small></div>
+          <a routerLink="/home/profile" (click)="menuOpen = false" role="menuitem"><span class="material-symbols-outlined">person</span>{{ i18n.t('navProfile') }}</a>
+          <a routerLink="/home/my-bookings" (click)="menuOpen = false" role="menuitem"><span class="material-symbols-outlined">event_available</span>{{ i18n.t('navBookings') }}</a>
+          <a routerLink="/home/my-team" (click)="menuOpen = false" role="menuitem"><span class="material-symbols-outlined">groups</span>{{ i18n.t('navTeam') }}</a>
+          <a *ngIf="u.role !== 'user'" [routerLink]="panel(u.role)" (click)="menuOpen = false" role="menuitem"><span class="material-symbols-outlined">dashboard</span>{{ i18n.t('navPanel') }}</a>
+          <div class="dd-sep"></div>
+          <button type="button" class="dd-out" (click)="menuOpen = false; auth.logout()" role="menuitem"><span class="material-symbols-outlined">logout</span>{{ i18n.t('navLogout') }}</button>
+        </div>
+      </div>
+      <ng-template #guest><a routerLink="/auth/login" class="login-link">{{ i18n.t('navLogin') }}</a></ng-template>
+
+      <a routerLink="/home/fields" class="btn-g btn-nav book-btn">{{ i18n.t('navBook') }}</a>
+    </div>
+  </div>
+</header>
+
+<main class="u-wrap"><router-outlet></router-outlet></main>
+
+<!-- FOOTER -->
+<footer class="u-foot">
+  <div class="inner">
+    <div>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="brand-mark" style="width:32px;height:32px;border-radius:8px"><span class="material-symbols-outlined" style="font-size:20px">sports_soccer</span></span>
+        <b style="font-family:Cairo;font-size:20px">{{ i18n.t('brand') }}</b>
+      </div>
+      <p class="muted mb-0">{{ i18n.t('footerDesc') }}</p>
+    </div>
+    <div>
+      <h4>{{ i18n.t('footerExplore') }}</h4>
+      <a routerLink="/home/fields">{{ i18n.t('navPitches') }}</a>
+      <a routerLink="/home/matches">{{ i18n.t('navMatches') }}</a>
+      <a routerLink="/home/tournaments">{{ i18n.t('navTournaments') }}</a>
+    </div>
+    <div>
+      <h4>{{ i18n.t('footerRoles') }}</h4>
+      <a [routerLink]="auth.currentUser ? '/home/profile' : '/auth/login'">{{ i18n.t('rolePlayer') }}</a>
+      <a routerLink="/owner/dashboard">{{ i18n.t('roleOwner') }}</a>
+      <a routerLink="/home/my-team">{{ i18n.t('roleCaptain') }}</a>
+    </div>
+    <div>
+      <h4>{{ i18n.t('footerPayments') }}</h4>
+      <div class="pay-chips"><span>InstaPay</span><span>Vodafone Cash</span><span>Fawry</span></div>
+    </div>
+  </div>
+</footer>
+
+<!-- MOBILE BOTTOM NAVIGATION -->
+<nav class="m-nav" [attr.aria-label]="i18n.t('mobNavAria')">
+  <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"><span class="material-symbols-outlined">home</span><span>{{ i18n.t('mobHome') }}</span></a>
+  <a routerLink="/home/fields" routerLinkActive="active"><span class="material-symbols-outlined">stadium</span><span>{{ i18n.t('mobDiscover') }}</span></a>
+  <a routerLink="/home/matches" routerLinkActive="active"><span class="material-symbols-outlined">sports_soccer</span><span>{{ i18n.t('mobMatches') }}</span></a>
+  <a routerLink="/home/my-team" routerLinkActive="active"><span class="material-symbols-outlined">groups</span><span>{{ i18n.t('mobTeams') }}</span></a>
+  <a [routerLink]="auth.currentUser ? '/home/profile' : '/auth/login'" routerLinkActive="active"><span class="material-symbols-outlined">person</span><span>{{ i18n.t('mobProfile') }}</span></a>
+</nav>

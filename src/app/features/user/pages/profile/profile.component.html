@@ -1,0 +1,21 @@
+<ng-container *ngIf="u as me">
+  <app-page-header title="ملفي الشخصي"></app-page-header>
+  <div class="row g-3 mb-3">
+    <div class="col-6 col-md-3"><app-stat icon="event" label="عدد الحجوزات" [value]="bookingsCount()"></app-stat></div>
+    <div class="col-6 col-md-3"><app-stat icon="military_tech" label="نقاط المكافآت" [value]="me.points" color="#f5a623"></app-stat></div>
+    <div class="col-6 col-md-3"><app-stat icon="verified" label="تقييم الالتزام" [value]="commitment(me) + '%'" color="#1d6fa5"></app-stat></div>
+    <div class="col-6 col-md-3"><app-stat icon="block" label="مرات الغياب" [value]="me.noShowCount" color="#c0392b"></app-stat></div>
+  </div>
+  <div class="card-g" style="max-width:640px">
+    <div class="row g-3">
+      <div class="col-12"><label class="form-label">الاسم</label><input class="form-control" [(ngModel)]="me.name"></div>
+      <div class="col-6"><label class="form-label">المحافظة</label><select class="form-select" [(ngModel)]="me.governorate"><option *ngFor="let g of store.db.governorates" [value]="g.name">{{ g.name }}</option></select></div>
+      <div class="col-6"><label class="form-label">المدينة</label><select class="form-select" [(ngModel)]="me.city"><option *ngFor="let c of cities(me)" [value]="c">{{ c }}</option></select></div>
+      <div class="col-6"><label class="form-label">مركز اللعب</label><select class="form-select" [(ngModel)]="me.position"><option>حارس</option><option>مدافع</option><option>وسط</option><option>مهاجم</option></select></div>
+      <div class="col-6"><label class="form-label">المستوى</label><select class="form-select" [(ngModel)]="me.level"><option>مبتدئ</option><option>متوسط</option><option>قوي</option></select></div>
+      <div class="col-12"><label class="form-label">رقم الموبايل</label><input class="form-control" [value]="me.phone" disabled></div>
+      <div class="col-12"><button class="btn-g" (click)="save(me)">حفظ التعديلات</button></div>
+    </div>
+    <p class="muted mt-3 mb-0">كل 10 حجوزات مكتملة تمنحك نقاطًا يمكن استبدالها بخصم (قريبًا).</p>
+  </div>
+</ng-container>

@@ -1,0 +1,15 @@
+<app-page-header title="الأرباح والعمولات والاشتراكات"></app-page-header>
+<div class="row g-3 mb-3">
+  <div class="col-6 col-lg-3"><app-stat icon="receipt_long" label="حجوزات أونلاين محتسبة" [value]="onlineCount()"></app-stat></div>
+  <div class="col-6 col-lg-3"><app-stat icon="payments" label="عمولات الحجز" [value]="commission() | egp" color="#1d6fa5"></app-stat></div>
+  <div class="col-6 col-lg-3"><app-stat icon="campaign" label="إعلانات وتمييز" [value]="ads() | egp" color="#f5a623"></app-stat></div>
+  <div class="col-6 col-lg-3"><app-stat icon="account_balance" label="إجمالي أرباح المنصة" [value]="commission() + ads() | egp" color="#c0392b"></app-stat></div>
+</div>
+<div class="card-g mb-3"><h3>العمولة حسب الملعب</h3>
+  <div class="table-wrap"><table class="table-g"><tr><th>الملعب</th><th>حجوزات أونلاين</th><th>العمولة</th></tr>
+    <tr *ngFor="let r of perField()"><td>{{ r.name }}</td><td>{{ r.count }}</td><td>{{ r.count * store.db.settings.commissionPerBooking | egp }}</td></tr></table></div>
+  <p class="muted mb-0">أول {{ store.db.settings.freeMonths }} شهور مجانية للملاعب الجديدة (تُطبّق عند ربط الباك إند).</p></div>
+<div class="card-g"><h3>تحويلات أصحاب الملاعب</h3>
+  <div class="table-wrap"><table class="table-g"><tr><th>المالك</th><th>المبلغ</th><th>الطريقة</th><th>التاريخ</th><th>الحالة</th><th></th></tr>
+    <tr *ngFor="let p of store.db.payouts"><td>{{ ownerName(p.ownerId) }}</td><td>{{ p.amount | egp }}</td><td>{{ p.method }}</td><td>{{ p.date }}</td><td><app-status [value]="p.status"></app-status></td>
+      <td><button class="btn-g btn-sm2" *ngIf="p.status === 'pending'" (click)="p.status = 'paid'; store.save()">تم التحويل</button></td></tr></table></div></div>

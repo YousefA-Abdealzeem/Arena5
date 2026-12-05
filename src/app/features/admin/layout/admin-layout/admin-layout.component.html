@@ -1,0 +1,31 @@
+<div class="panel">
+  <div class="backdrop" [class.show]="open" (click)="open = false"></div>
+  <aside class="sidebar" [class.open]="open" (click)="open = false">
+    <div class="brand"><img src="assets/logo.svg" alt=""> جولنا <span class="role-tag">الإدارة</span></div>
+    <a class="nav-l" routerLink="/admin/overview" routerLinkActive="active"><span class="material-symbols-outlined">dashboard</span> نظرة عامة</a>
+    <div class="grp">الملاعب والمستخدمين</div>
+    <a class="nav-l" routerLink="/admin/approvals" routerLinkActive="active"><span class="material-symbols-outlined">fact_check</span> طلبات التسجيل <span class="badge text-bg-warning ms-auto" *ngIf="pending()">{{ pending() }}</span></a>
+    <a class="nav-l" routerLink="/admin/fields" routerLinkActive="active"><span class="material-symbols-outlined">stadium</span> الملاعب</a>
+    <a class="nav-l" routerLink="/admin/locations" routerLinkActive="active"><span class="material-symbols-outlined">map</span> المحافظات والمدن</a>
+    <a class="nav-l" routerLink="/admin/users" routerLinkActive="active"><span class="material-symbols-outlined">group</span> المستخدمين</a>
+    <div class="grp">العمليات</div>
+    <a class="nav-l" routerLink="/admin/bookings" routerLinkActive="active"><span class="material-symbols-outlined">event_available</span> الحجوزات</a>
+    <a class="nav-l" routerLink="/admin/tournaments" routerLinkActive="active"><span class="material-symbols-outlined">emoji_events</span> البطولات</a>
+    <a class="nav-l" routerLink="/admin/complaints" routerLinkActive="active"><span class="material-symbols-outlined">report</span> الشكاوى</a>
+    <a class="nav-l" routerLink="/admin/reviews" routerLinkActive="active"><span class="material-symbols-outlined">rate_review</span> التقييمات</a>
+    <div class="grp">المال والنمو</div>
+    <a class="nav-l" routerLink="/admin/finance" routerLinkActive="active"><span class="material-symbols-outlined">payments</span> الأرباح والعمولات</a>
+    <a class="nav-l" routerLink="/admin/promotions" routerLinkActive="active"><span class="material-symbols-outlined">campaign</span> الإعلانات والتمييز</a>
+    <a class="nav-l" routerLink="/admin/analytics" routerLinkActive="active"><span class="material-symbols-outlined">monitoring</span> التحليلات</a>
+    <a class="nav-l" routerLink="/admin/settings" routerLinkActive="active"><span class="material-symbols-outlined">settings</span> الإعدادات</a>
+    <button class="logout" (click)="auth.logout()">تسجيل الخروج</button>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <button class="menu-btn" (click)="open = true"><span class="material-symbols-outlined">menu</span></button>
+      <strong>لوحة الإدارة الرئيسية</strong>
+      <span class="muted">{{ auth.currentUser?.name }}</span>
+    </div>
+    <div class="content"><router-outlet></router-outlet></div>
+  </div>
+</div>

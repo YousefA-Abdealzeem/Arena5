@@ -1,0 +1,6 @@
+<app-page-header title="التقييمات" subtitle="راجع التقييمات قبل ظهورها"></app-page-header>
+<div class="card-g mb-2" *ngFor="let r of store.db.reviews">
+  <div class="d-flex justify-content-between"><div><strong>{{ r.userName }}</strong> <span class="rating">{{ '★'.repeat(r.rating) }}</span><div class="muted">{{ store.fieldName(r.fieldId) }} · {{ r.date }}</div></div><app-status [value]="r.status"></app-status></div>
+  <p class="mb-2">{{ r.comment }}</p>
+  <div class="d-flex gap-2"><button class="btn-g btn-sm2" *ngIf="r.status !== 'approved'" (click)="set(r, 'approved')">اعتماد</button><button class="btn-d btn-sm2" *ngIf="r.status !== 'rejected'" (click)="set(r, 'rejected')">رفض</button></div>
+</div>

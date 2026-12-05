@@ -1,0 +1,13 @@
+<app-page-header title="البطولات" subtitle="سجّل فريقك وتابع النتائج والترتيب"></app-page-header>
+<div class="row g-3">
+  <div class="col-12 col-md-6" *ngFor="let t of store.db.tournaments">
+    <a [routerLink]="['/home/tournaments', t.id]" class="card-g d-block h-100">
+      <div class="d-flex justify-content-between"><h3 class="mb-1">🏆 {{ t.name }}</h3><app-status [value]="t.status"></app-status></div>
+      <div class="muted">{{ store.fieldName(t.fieldId) }} · يبدأ {{ t.startDate | arDate }}</div>
+      <div class="d-flex justify-content-between mt-2"><span>الاشتراك: <strong>{{ t.fee | egp }}</strong></span><span>الجائزة: <strong>{{ t.prize }}</strong></span></div>
+      <div class="progress-g mt-2"><i [style.width.%]="t.teams.length / t.maxTeams * 100"></i></div>
+      <div class="muted mt-1">{{ t.teams.length }} / {{ t.maxTeams }} فريق</div>
+    </a>
+  </div>
+</div>
+<div class="empty" *ngIf="!store.db.tournaments.length">لا توجد بطولات حاليًا</div>

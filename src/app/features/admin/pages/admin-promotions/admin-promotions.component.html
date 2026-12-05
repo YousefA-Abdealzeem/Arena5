@@ -1,0 +1,14 @@
+<app-page-header title="الإعلانات والملاعب المميزة" subtitle="إعلانات الأكاديميات والمحلات وتمييز الملاعب في البحث"></app-page-header>
+<div class="card-g mb-3"><div class="row g-2">
+  <div class="col-12 col-md-3"><input class="form-control" placeholder="عنوان الإعلان" [(ngModel)]="n.title"></div>
+  <div class="col-6 col-md-2"><input class="form-control" placeholder="المعلن" [(ngModel)]="n.advertiser"></div>
+  <div class="col-6 col-md-2"><select class="form-select" [(ngModel)]="n.type"><option value="ad">إعلان</option><option value="featured">ظهور مميز</option></select></div>
+  <div class="col-6 col-md-2"><input type="number" class="form-control" placeholder="السعر" [(ngModel)]="n.price"></div>
+  <div class="col-6 col-md-3"><button class="btn-g w-100 justify-content-center" (click)="add()">إضافة</button></div>
+</div></div>
+<div class="card-g table-wrap"><table class="table-g">
+  <tr><th>العنوان</th><th>المعلن</th><th>النوع</th><th>السعر</th><th>الفترة</th><th>الحالة</th><th></th></tr>
+  <tr *ngFor="let p of store.db.promotions"><td>{{ p.title }}</td><td>{{ p.advertiser }}</td><td>{{ p.type === 'ad' ? 'إعلان' : 'ظهور مميز' }}</td><td>{{ p.price | egp }}</td><td>{{ p.from }} → {{ p.to }}</td>
+    <td><button class="btn-sm2" [class]="p.active ? 'btn-g' : 'btn-o'" (click)="p.active = !p.active; store.save()">{{ p.active ? 'نشط' : 'متوقف' }}</button></td>
+    <td><button class="btn-d btn-sm2" (click)="remove(p.id)">حذف</button></td></tr>
+</table></div>

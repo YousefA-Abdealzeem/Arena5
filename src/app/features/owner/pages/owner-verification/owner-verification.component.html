@@ -1,0 +1,11 @@
+<app-page-header title="التوثيق" subtitle="ارفع المستندات واحصل على شارة «ملعب موثّق»"></app-page-header>
+<div class="card-g" style="max-width:700px">
+  <div class="d-flex justify-content-between align-items-center border-top py-3" *ngFor="let d of docs()">
+    <div><strong>{{ d.type }}</strong><div class="muted">{{ d.fileName || 'لم يتم الرفع' }}</div></div>
+    <div class="d-flex gap-2 align-items-center">
+      <app-status [value]="d.status"></app-status>
+      <label class="btn-o btn-sm2 mb-0">رفع<input type="file" hidden (change)="upload(d, $event)"></label>
+    </div>
+  </div>
+  <p class="muted mt-3 mb-0">بعد مراجعة الإدارة للمستندات تظهر شارة التوثيق على صفحة ملعبك.</p>
+</div>

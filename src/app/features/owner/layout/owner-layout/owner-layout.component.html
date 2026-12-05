@@ -1,0 +1,33 @@
+<div class="panel">
+  <div class="backdrop" [class.show]="open" (click)="open = false"></div>
+  <aside class="sidebar" [class.open]="open" (click)="open = false">
+    <div class="brand"><img src="assets/logo.svg" alt=""> جولنا <span class="role-tag">المالك</span></div>
+    <div class="grp">الشغل اليومي</div>
+    <a class="nav-l" routerLink="/owner/dashboard" routerLinkActive="active"><span class="material-symbols-outlined">dashboard</span> الرئيسية</a>
+    <a class="nav-l" routerLink="/owner/calendar" routerLinkActive="active"><span class="material-symbols-outlined">calendar_month</span> التقويم</a>
+    <a class="nav-l" routerLink="/owner/bookings" routerLinkActive="active"><span class="material-symbols-outlined">event_available</span> الحجوزات</a>
+    <div class="grp">ملعبي</div>
+    <a class="nav-l" routerLink="/owner/fields" routerLinkActive="active"><span class="material-symbols-outlined">stadium</span> ملاعبي والأسعار</a>
+    <a class="nav-l" routerLink="/owner/profile" routerLinkActive="active"><span class="material-symbols-outlined">edit_square</span> بيانات الملعب</a>
+    <a class="nav-l" routerLink="/owner/offers" routerLinkActive="active"><span class="material-symbols-outlined">local_offer</span> العروض</a>
+    <a class="nav-l" routerLink="/owner/tournaments" routerLinkActive="active"><span class="material-symbols-outlined">emoji_events</span> البطولات</a>
+    <div class="grp">الإدارة</div>
+    <a class="nav-l" routerLink="/owner/earnings" routerLinkActive="active"><span class="material-symbols-outlined">payments</span> الإيرادات</a>
+    <a class="nav-l" routerLink="/owner/reviews" routerLinkActive="active"><span class="material-symbols-outlined">star</span> التقييمات</a>
+    <a class="nav-l" routerLink="/owner/staff" routerLinkActive="active"><span class="material-symbols-outlined">groups</span> الموظفين</a>
+    <a class="nav-l" routerLink="/owner/verification" routerLinkActive="active"><span class="material-symbols-outlined">verified_user</span> التوثيق</a>
+    <a class="nav-l" routerLink="/owner/settings" routerLinkActive="active"><span class="material-symbols-outlined">settings</span> الإعدادات</a>
+    <a class="nav-l" routerLink="/home"><span class="material-symbols-outlined">public</span> موقع اللاعبين</a>
+    <button class="logout" (click)="auth.logout()">تسجيل الخروج</button>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <button class="menu-btn" (click)="open = true"><span class="material-symbols-outlined">menu</span></button>
+      <strong>أهلًا {{ auth.currentUser?.name }} 👋</strong>
+      <a class="muted" href="https://wa.me/201000000000" target="_blank" rel="noopener">دعم واتساب</a>
+    </div>
+    <div class="content"><router-outlet></router-outlet></div>
+  </div>
+</div>
+<button class="btn-g fab" (click)="ctx.openPhone()"><span class="material-symbols-outlined">add_call</span> حجز تليفوني</button>
+<app-phone-booking *ngIf="ctx.phone.open"></app-phone-booking>

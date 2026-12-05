@@ -1,0 +1,7 @@
+<app-page-header title="تواصل معنا" subtitle="نرد عليك على واتساب في أسرع وقت"></app-page-header>
+<div class="card-g" style="max-width:560px">
+  <div class="mb-2"><label class="form-label">الاسم</label><input class="form-control" [(ngModel)]="name"></div>
+  <div class="mb-2"><label class="form-label">رقم الموبايل</label><input class="form-control" [(ngModel)]="phone"></div>
+  <div class="mb-3"><label class="form-label">رسالتك</label><textarea class="form-control" rows="4" [(ngModel)]="msg"></textarea></div>
+  <button class="btn-g" (click)="send()" [disabled]="!name || !msg">إرسال</button>
+</div>
