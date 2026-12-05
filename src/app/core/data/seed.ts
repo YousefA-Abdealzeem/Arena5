@@ -24,9 +24,9 @@ export function buildSeed(): Db {
       { id: 'u1', name: 'أحمد اللاعب', phone: '01000000001', email: 'user@goalna.com', role: 'user', governorate: 'أسيوط', city: 'أسيوط', position: 'مهاجم', level: 'متوسط', points: 40, noShowCount: 0, status: 'active' },
       { id: 'u2', name: 'مصطفى علي', phone: '01000000011', role: 'user', governorate: 'المنيا', city: 'ملوي', position: 'مدافع', level: 'قوي', points: 10, noShowCount: 2, status: 'active' },
       { id: 'u3', name: 'عمر حسن', phone: '01000000012', role: 'user', governorate: 'سوهاج', city: 'سوهاج', position: 'حارس', level: 'مبتدئ', points: 0, noShowCount: 4, status: 'blocked' },
-      { id: 'o1', name: 'الكابتن محمود', phone: '01000000002', email: 'owner@goalna.com', role: 'owner', governorate: 'أسيوط', city: 'أسيوط', points: 0, noShowCount: 0, status: 'active' },
+      { id: 'o1', name: 'الكابتن محمود', phone: '01000000002', email: 'owner@arena5.com', role: 'owner', governorate: 'أسيوط', city: 'أسيوط', points: 0, noShowCount: 0, status: 'active' },
       { id: 'o2', name: 'حسام الجارحي', phone: '01000000003', role: 'owner', governorate: 'المنيا', city: 'المنيا', points: 0, noShowCount: 0, status: 'active' },
-      { id: 'a1', name: 'مدير المنصة', phone: '01000000000', email: 'admin@goalna.com', role: 'admin', points: 0, noShowCount: 0, status: 'active' },
+      { id: 'a1', name: 'مدير المنصة', phone: '01000000000', email: 'admin@arena5.com', role: 'admin', points: 0, noShowCount: 0, status: 'active' },
     ],
     governorates: [
       { id: 'g1', name: 'أسيوط', cities: ['أسيوط', 'ديروط', 'القوصية', 'منفلوط', 'أبوتيج'], active: true },

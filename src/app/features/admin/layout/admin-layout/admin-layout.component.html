@@ -1,7 +1,7 @@
 <div class="panel">
   <div class="backdrop" [class.show]="open" (click)="open = false"></div>
   <aside class="sidebar" [class.open]="open" (click)="open = false">
-    <div class="brand"><img src="assets/logo.svg" alt=""> جولنا <span class="role-tag">الإدارة</span></div>
+    <div class="brand"><img src="assets/logo.svg" alt=""> Arena5 <span class="role-tag">الإدارة</span></div>
     <a class="nav-l" routerLink="/admin/overview" routerLinkActive="active"><span class="material-symbols-outlined">dashboard</span> نظرة عامة</a>
     <div class="grp">الملاعب والمستخدمين</div>
     <a class="nav-l" routerLink="/admin/approvals" routerLinkActive="active"><span class="material-symbols-outlined">fact_check</span> طلبات التسجيل <span class="badge text-bg-warning ms-auto" *ngIf="pending()">{{ pending() }}</span></a>

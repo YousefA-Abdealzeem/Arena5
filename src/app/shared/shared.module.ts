@@ -9,15 +9,18 @@ import { StatCardComponent } from './components/stat-card/stat-card.component';
 import { StatusBadgeComponent } from './components/status-badge/status-badge.component';
 import { ToastsComponent } from './components/toasts/toasts.component';
 import { BallLoaderComponent } from './components/ball-loader/ball-loader.component';
+import { ParallaxDirective } from './directives/parallax.directive';
 
 const DECLS = [
   HourPipe, EgpPipe, ArDatePipe, StatusBadgeComponent, StatCardComponent,
-  PageHeaderComponent, FieldCardComponent, ToastsComponent, BallLoaderComponent,
+  PageHeaderComponent, FieldCardComponent, ToastsComponent, BallLoaderComponent, ParallaxDirective,
 ];
 
 @NgModule({
   declarations: DECLS,
   imports: [CommonModule, FormsModule, RouterModule],
   exports: [CommonModule, FormsModule, RouterModule, ...DECLS],
+  
 })
+
 export class SharedModule {}

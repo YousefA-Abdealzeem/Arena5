@@ -19,7 +19,7 @@
         <button class="btn-g w-100 justify-content-center" *ngIf="!joined(m) && m.status === 'open'" (click)="join(m)">انضم للمباراة</button>
         <button class="btn-d w-100" *ngIf="joined(m) && m.creatorId !== auth.currentUser?.id" (click)="leave(m)">انسحاب</button>
         <app-status [value]="m.status"></app-status>
-        <a class="btn-o btn-sm2 mt-2" [routerLink]="['/home/fields', m.fieldId]">تفاصيل الملعب</a>
+        <a class="btn-o btn-sm2 mt-2 ms-2" [routerLink]="['/home/fields', m.fieldId]">تفاصيل الملعب</a>
       </div>
     </div>
   </div>

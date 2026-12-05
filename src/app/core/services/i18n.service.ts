@@ -35,7 +35,7 @@ const DICT: Record<Lang, Record<string, string>> = {
     mobHome: 'الرئيسية', mobDiscover: 'الملاعب', mobMatches: 'الماتشات', mobTeams: 'الفرق', mobProfile: 'حسابي', mobNavAria: 'التنقل السريع للموبايل', mainNavAria: 'التنقل الرئيسي',
   },
   en: {
-    brand: 'Goalna', brandTag: 'EGYPT 5V5',
+    brand: 'Arena5', brandTag: 'EGYPT 5V5',
     navPitches: 'Pitches', navMatches: 'Open Matches', navTournaments: 'Tournaments', navLocations: 'Locations', navHow: 'How It Works',
     navBookings: 'My Bookings',navProfile: 'My Profile', navTeam: 'My Team', navLogin: 'Sign In', navBook: 'Book Pitch', navLogout: 'Logout', navPanel: 'Dashboard', langLabel: 'ع', langAria: 'Switch language',
     heroBadge: "Upper Egypt's #1 5-a-Side Platform", heroHeadline: 'FIND YOUR PITCH. BUILD YOUR TEAM. OWN THE GAME.',

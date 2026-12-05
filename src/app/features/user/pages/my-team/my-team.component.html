@@ -4,7 +4,7 @@
   <div class="d-flex gap-2"><input class="form-control" placeholder="اسم الفريق" [(ngModel)]="newName"><button class="btn-g" (click)="create()">إنشاء</button></div>
 </div>
 <div class="card-g mb-3" *ngFor="let t of teams()">
-  <div class="d-flex justify-content-between"><h3>{{ t.name }}</h3><button class="btn-d btn-sm2" (click)="remove(t)">حذف الفريق</button></div>
+  <div class="d-flex justify-content-between"><h3>{{ t.name }}</h3><button class="btn-d btn-sm2 mb-2" (click)="remove(t)">حذف الفريق</button></div>
   <div class="table-wrap"><table class="table-g">
     <tr><th>اللاعب</th><th>المركز</th><th></th></tr>
     <tr *ngFor="let m of t.members; let i = index"><td>{{ m.name }}</td><td>{{ m.position }}</td><td><button class="btn-d btn-sm2" (click)="removeMember(t, i)">✕</button></td></tr>

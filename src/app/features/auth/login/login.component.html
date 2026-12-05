@@ -1,30 +1,80 @@
-<div class="auth-wrap">
-  <div class="auth-card">
-    <div class="text-center mb-3">
-      <img src="assets/logo.svg" width="56" alt="جولنا">
-      <h2 class="mt-2 mb-0">تسجيل الدخول</h2>
-      <p class="muted">جولنا | كل ملاعب الصعيد في مكان واحد</p>
-    </div>
-    <div class="mb-3">
-      <label class="form-label">رقم الموبايل أو الإيميل</label>
-      <input class="form-control" [(ngModel)]="identifier" placeholder="01xxxxxxxxx">
-    </div>
-    <div class="mb-3">
-      <label class="form-label">كلمة السر</label>
-      <input class="form-control" type="password" [(ngModel)]="password" (keyup.enter)="submit()">
-    </div>
-    <div class="text-danger small mb-2" *ngIf="error">{{ error }}</div>
-    <button class="btn-g w-100 justify-content-center" (click)="submit()" [disabled]="loading">دخول</button>
-    <div class="d-flex justify-content-between mt-3 small">
-      <a routerLink="/auth/forgot-password" class="text-primary-g">نسيت كلمة السر؟</a>
-      <a routerLink="/auth/register" class="text-primary-g">إنشاء حساب جديد</a>
-    </div>
-    <div class="demo-box">
-      <strong>حسابات تجريبية</strong> (كلمة السر 123456):<br>
-      <button (click)="fill('01000000001')">لاعب</button>
-      <button (click)="fill('01000000002')">صاحب ملعب</button>
-      <button (click)="fill('01000000000')">Super Admin</button>
-    </div>
-    <div class="text-center mt-3"><a routerLink="/home" class="muted">تصفح الملاعب كزائر ←</a></div>
+<div class="au" appParallax>
+  <div class="au-bg" aria-hidden="true">
+    <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
+    <span class="spark" *ngFor="let s of sparks" [style.--x]="s[0] + '%'" [style.--s]="s[1] + 'px'" [style.--d]="s[2] + 's'" [style.--l]="s[3] + 's'"></span>
+  </div>
+  <div class="au-grid">
+    <section class="au-form">
+      <div class="au-card" [class.shake]="shaking">
+        <div class="au-brand rise" style="--i:0">
+          <span class="brand-mark pulse"><span class="material-symbols-outlined">sports_soccer</span></span>
+          <span class="brand-text"><b>Arena5</b><small>EGYPT 5V5</small></span>
+        </div>
+        <div class="au-hello rise" style="--i:1"><h1 class="au-title">اهلا بيك في Arena5</h1></div>
+        <p class="au-sub rise" style="--i:2">سجّل دخولك واحجز ملعبك في أقل من 30 ثانية</p>
+
+        <div class="fld rise" style="--i:3">
+          <input id="idf" class="au-in" [(ngModel)]="identifier" placeholder=" " autocomplete="username" dir="ltr">
+          <label for="idf">رقم الموبايل أو الإيميل</label>
+          <span class="ico material-symbols-outlined">person</span><i class="bar"></i>
+        </div>
+        <div class="fld has-end rise" style="--i:4">
+          <input id="pw" class="au-in" [type]="show ? 'text' : 'password'" [(ngModel)]="password" (keyup.enter)="submit()" placeholder=" " autocomplete="current-password" dir="ltr">
+          <label for="pw">كلمة السر</label>
+          <span class="ico material-symbols-outlined">lock</span><i class="bar"></i>
+          <button type="button" class="eye" (click)="show = !show" [attr.aria-label]="show ? 'إخفاء' : 'إظهار'"><span class="material-symbols-outlined">{{ show ? 'visibility_off' : 'visibility' }}</span></button>
+        </div>
+
+        <div class="au-row rise" style="--i:5">
+          <a routerLink="/auth/forgot-password" class="au-link">نسيت كلمة السر؟</a>
+        </div>
+        <div class="au-err" *ngIf="error"><span class="material-symbols-outlined">error</span>{{ error }}</div>
+
+        <button class="au-btn rise" style="--i:6" (click)="submit()" [disabled]="loading" [class.busy]="loading">
+          <span class="spin" *ngIf="loading"></span>
+          <span>{{ loading ? 'جاري الدخول' : 'دخول' }}</span>
+          <span class="material-symbols-outlined arrow" *ngIf="!loading">arrow_back</span>
+        </button>
+
+        <div class="au-or rise" style="--i:7"><span>أو جرّب حساب تجريبي</span></div>
+        <div class="demo-row rise" style="--i:8">
+          <button type="button" (click)="fill('01000000001')"><span class="material-symbols-outlined">sports_soccer</span>لاعب</button>
+          <button type="button" (click)="fill('01000000002')"><span class="material-symbols-outlined">stadium</span>صاحب ملعب</button>
+          <button type="button" (click)="fill('01000000000')"><span class="material-symbols-outlined">shield_person</span>Super Admin</button>
+        </div>
+
+        <div class="au-foot rise" style="--i:9">
+          <span>مفيش حساب؟ <a routerLink="/auth/register" class="au-link">إنشاء حساب جديد</a></span>
+          <a routerLink="/home" class="au-muted">تصفح كزائر ←</a>
+        </div>
+      </div>
+    </section>
+
+    <aside class="au-stage" aria-hidden="true">
+      <svg class="pitch" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <rect x="40" y="40" width="520" height="320" rx="6" pathLength="1"/>
+          <line x1="300" y1="40" x2="300" y2="360" pathLength="1"/>
+          <circle cx="300" cy="200" r="56" pathLength="1"/>
+          <rect x="40" y="130" width="86" height="140" pathLength="1"/>
+          <rect x="474" y="130" width="86" height="140" pathLength="1"/>
+          <rect x="40" y="168" width="32" height="64" pathLength="1"/>
+          <rect x="528" y="168" width="32" height="64" pathLength="1"/>
+        </g>
+      </svg>
+      <div class="ball-wrap px" style="--k:16">
+        <i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i>
+        <div class="orbit"><i></i><i></i><i></i></div>
+        <app-ball-loader [size]="210"></app-ball-loader>
+      </div>
+      <div class="px au-chip c1" style="--k:30"><div class="aci"><span class="material-symbols-outlined">star</span><b>4.8</b> تقييم اللاعبين</div></div>
+      <div class="px au-chip c2" style="--k:24"><div class="aci"><span class="material-symbols-outlined">bolt</span>احجز في <b>30</b> ثانية</div></div>
+      <div class="px au-chip c3" style="--k:36"><div class="aci"><span class="material-symbols-outlined">stadium</span><b>+4</b> ملاعب بالصعيد</div></div>
+      <h2 class="tag">
+        <span class="t-line" style="--i:0">احجز ملعبك.</span>
+        <span class="t-line" style="--i:1">كوّن فريقك.</span>
+        <span class="t-line hl" style="--i:2">احكم الملعب.</span>
+      </h2>
+    </aside>
   </div>
 </div>
