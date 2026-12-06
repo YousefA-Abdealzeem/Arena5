@@ -73,12 +73,19 @@
     background: var(--bg); /* شيل الصورة من السيكشن نفسه */
   }
 
-  /* منع الـ scroll الأفقي من حيلة 100vw */
+  /* السيكشن ياخد عرض الشاشة كامل يمين وشمال، والمحتوى جواه بيفضل بـ padding */
   .how-it-works {
-    width: 100%;
-    max-width: 100%;
-    margin-left: 0;
-    margin-right: 0;
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    padding-inline: 0;
+  }
+
+  /* يمنع أي scroll أفقي */
+  html,
+  body {
+    overflow-x: clip;
   }
 
   .looking-for-players::before,
