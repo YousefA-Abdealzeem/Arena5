@@ -79,7 +79,7 @@ export class AuthService {
         id: this.store.uid('f'), ownerId: u.id, name: p.fieldName, governorate: p.governorate, city: p.city,
         address: '', phone: p.phone, size: '5x5', surface: 'نجيلة صناعية', features: [],
         priceDay: 150, priceNight: 220, nightFrom: 18, openHour: 12, closeHour: 24,
-        depositPercent: s.defaultDepositPercent, cancelHours: s.defaultCancelHours,
+        cancelHours: s.defaultCancelHours,
         status: 'pending', verified: false, featured: false, rating: 0, reviewsCount: 0,
         color: '#0b7a3e', closedSlots: [],
       });

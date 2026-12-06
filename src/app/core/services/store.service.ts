@@ -110,6 +110,24 @@ export class StoreService {
     this.save();
   }
 
+  /** صاحب الملعب بيراجع التحويل: تأكيد (الحجز يبقى مؤكد) أو رفض (الحجز يتلغي والساعة ترجع متاحة) */
+reviewPayment(id: string, approve: boolean): void {
+  const b = this.db.bookings.find(x => x.id === id);
+  if (!b || !b.payment) return;
+  b.payment.status = approve ? 'verified' : 'rejected';
+  b.status = approve ? 'confirmed' : 'cancelled';
+  this.save();
+}
+
+/** إلغاء من اللاعب: لو الإلغاء في الميعاد المجاني المبلغ يترد كامل */
+cancelBooking(id: string, refund: boolean): void {
+  const b = this.db.bookings.find(x => x.id === id);
+  if (!b) return;
+  b.status = 'cancelled';
+  if (refund && b.payment && b.payment.status !== 'rejected') b.payment.status = 'refunded';
+  this.save();
+}
+
   bookingsOfOwner(ownerId: string): Booking[] {
     const ids = this.fieldsOf(ownerId).map(f => f.id);
     return this.db.bookings.filter(b => ids.includes(b.fieldId));

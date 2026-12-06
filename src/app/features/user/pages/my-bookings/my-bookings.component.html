@@ -8,9 +8,13 @@
     <div>
       <h3 class="mb-1">{{ store.fieldName(b.fieldId) }}</h3>
       <div class="muted">{{ b.date | arDate }} · {{ b.startHour | hour }} · {{ b.hours }} ساعة</div>
-      <div class="muted">الإجمالي {{ b.total | egp }} · العربون {{ b.deposit | egp }}</div>
+      <div class="muted">المبلغ {{ b.total | egp }}<ng-container *ngIf="b.payment"> · مدفوع عبر {{ payLabel(b.payment.method) }}</ng-container></div>
+      <div class="muted" *ngIf="b.payment" dir="ltr" style="text-align:start">مرجع: {{ b.payment.reference }}</div>
     </div>
-    <div class="text-start"><app-status [value]="b.status"></app-status></div>
+    <div class="text-start d-flex flex-column gap-1 align-items-end">
+      <app-status [value]="b.status"></app-status>
+      <app-status *ngIf="b.payment" [value]="b.payment.status"></app-status>
+    </div>
   </div>
   <div class="d-flex gap-2 mt-2 flex-wrap">
     <button class="btn-d btn-sm2" *ngIf="canCancel(b)" (click)="cancel(b)">إلغاء الحجز</button>

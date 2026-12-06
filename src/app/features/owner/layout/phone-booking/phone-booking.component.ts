@@ -23,7 +23,7 @@ export class PhoneBookingComponent {
     const f = this.store.fieldById(this.c.phone.fieldId); const h = this.c.phone.hour;
     if (!f || h === null || !this.name) { this.error = 'اكتب اسم العميل واختر الموعد'; return; }
     const total = this.store.totalPrice(f, h, this.hours);
-    const b = this.store.createBooking({ fieldId: f.id, userId: 'ext', userName: this.name, phone: this.phone, date: this.c.phone.date, startHour: h, hours: this.hours, total, deposit: 0, extras: [], source: 'phone', status: 'confirmed' });
+    const b = this.store.createBooking({ fieldId: f.id, userId: 'ext', userName: this.name, phone: this.phone, date: this.c.phone.date, startHour: h, hours: this.hours, total, extras: [], source: 'phone', status: 'confirmed' });
     if (!b) { this.error = 'الموعد غير متاح بالكامل'; return; }
     this.toast.show('تم تسجيل الحجز ✔'); this.name = ''; this.phone = ''; this.close();
   }

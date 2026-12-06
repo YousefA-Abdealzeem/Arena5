@@ -32,7 +32,7 @@ export class MatchNewComponent {
     if (!u || !f || this.start === null) { this.error = 'اختر الملعب والموعد'; return; }
     if (!this.fromBooking) {
       const total = this.store.totalPrice(f, this.start, this.hours);
-      const b = this.store.createBooking({ fieldId: f.id, userId: u.id, userName: u.name, phone: u.phone, date: this.date, startHour: this.start, hours: this.hours, total, deposit: Math.round(total * f.depositPercent / 100), extras: [], source: 'online', status: 'confirmed' });
+      const b = this.store.createBooking({ fieldId: f.id, userId: u.id, userName: u.name, phone: u.phone, date: this.date, startHour: this.start, hours: this.hours, total, extras: [], source: 'online', status: 'confirmed' });
       if (!b) { this.error = 'هذا الموعد غير متاح بالكامل'; return; }
     }
     const m = this.store.addMatch({ fieldId: f.id, creatorId: u.id, creatorName: u.name, date: this.date, startHour: this.start, hours: this.hours, needed: this.needed, level: this.level, pricePerPlayer: this.perPlayer(), players: [{ userId: u.id, name: u.name }], status: 'open', note: this.note });

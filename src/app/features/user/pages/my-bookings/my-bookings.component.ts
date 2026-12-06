@@ -4,6 +4,7 @@ import { AuthService } from '../../../../core/services/auth.service';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { Booking } from '../../../../core/models/models';
 import { ymd } from '../../../../core/data/seed';
+import { payLabel } from '../../../../shared/utils';
 
 @Component({
   selector: 'app-my-bookings',
@@ -12,6 +13,7 @@ import { ymd } from '../../../../core/data/seed';
 })
 export class MyBookingsComponent {
   tab: 'up' | 'past' = 'up';
+  payLabel = payLabel;
   constructor(public store: StoreService, private auth: AuthService, private toast: ToastService) {}
   mine(): Booking[] { return this.store.db.bookings.filter(b => b.userId === this.auth.currentUser?.id); }
   isUpcoming(b: Booking): boolean { return b.date >= ymd(0) && ['pending', 'confirmed'].includes(b.status); }
@@ -26,9 +28,9 @@ export class MyBookingsComponent {
   cancel(b: Booking): void {
     const f = this.store.fieldById(b.fieldId);
     const free = f ? this.hoursLeft(b) >= f.cancelHours : false;
-    const msg = free ? 'إلغاء مجاني وسيتم رد العربون. هل أنت متأكد؟' : 'الإلغاء متأخر وسيضيع العربون. هل أنت متأكد؟';
+    const msg = free ? 'إلغاء مجاني وسيتم رد المبلغ المدفوع كامل. هل أنت متأكد؟' : 'الإلغاء متأخر ولن يتم رد المبلغ المدفوع. هل أنت متأكد؟';
     if (!confirm(msg)) return;
-    this.store.setBookingStatus(b.id, 'cancelled');
-    this.toast.show(free ? 'تم الإلغاء ورد العربون' : 'تم الإلغاء', 'info');
+    this.store.cancelBooking(b.id, free);
+    this.toast.show(free ? 'تم الإلغاء وهيتم رد المبلغ' : 'تم الإلغاء', 'info');
   }
 }

@@ -35,7 +35,6 @@ export interface Field {
   nightFrom: number;      // الساعة اللي يبدأ منها السعر المسائي
   openHour: number;
   closeHour: number;      // 24 = منتصف الليل
-  depositPercent: number;
   cancelHours: number;
   status: FieldStatus;
   verified: boolean;
@@ -48,6 +47,20 @@ export interface Field {
 
 export type BookingStatus = 'pending' | 'confirmed' | 'cancelled' | 'completed' | 'noshow';
 
+export type PaymentMethodId = 'vodafone' | 'instapay' | 'fawry';
+/** under_review = بانتظار مراجعة التحويل ، verified = اتأكد ، rejected = مرفوض ، refunded = اتردّ */
+export type PaymentStatus = 'under_review' | 'verified' | 'rejected' | 'refunded';
+
+export interface Payment {
+  method: PaymentMethodId;
+  amount: number;
+  senderPhone: string;          // الرقم اللي حوّل منه اللاعب
+  reference: string;            // رقم العملية / المرجع
+  receiptName: string | null;   // اسم صورة الإيصال (الرفع الفعلي بعد ربط الباك إند)
+  status: PaymentStatus;
+  paidAt: string;               // ISO
+}
+
 export interface Booking {
   id: string;
   fieldId: string;
@@ -58,11 +71,11 @@ export interface Booking {
   startHour: number;
   hours: number;
   total: number;
-  deposit: number;
   extras: string[];
   source: 'online' | 'phone';
   status: BookingStatus;
   createdAt: string;
+  payment?: Payment;            // بيانات الدفع المسبق (الحجوزات التليفونية مفيهاش)
 }
 
 export interface MatchPlayer { userId: string; name: string; }
@@ -141,7 +154,6 @@ export interface Promotion {
 export interface Settings {
   commissionPerBooking: number;
   freeMonths: number;
-  defaultDepositPercent: number;
   defaultCancelHours: number;
   maxNoShow: number;
 }

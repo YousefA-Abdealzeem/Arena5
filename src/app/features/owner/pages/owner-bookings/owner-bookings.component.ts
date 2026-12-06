@@ -3,6 +3,7 @@ import { StoreService } from '../../../../core/services/store.service';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { OwnerContext } from '../../owner-context.service';
 import { Booking } from '../../../../core/models/models';
+import { payLabel } from '../../../../shared/utils';
 
 @Component({
   selector: 'app-owner-bookings',
@@ -11,6 +12,7 @@ import { Booking } from '../../../../core/models/models';
 })
 export class OwnerBookingsComponent {
   status = ''; date = ''; q = '';
+  payLabel = payLabel;
   constructor(public store: StoreService, private ctx: OwnerContext, private toast: ToastService) {}
   list(): Booking[] {
     return this.ctx.bookings()
@@ -20,4 +22,9 @@ export class OwnerBookingsComponent {
   }
   noShows(b: Booking): number { return this.store.db.users.find(u => u.id === b.userId)?.noShowCount ?? 0; }
   set(b: Booking, s: Booking['status']): void { this.store.setBookingStatus(b.id, s); this.toast.show('تم التحديث'); }
+  /** مراجعة التحويل: تأكيد الدفع (الحجز يتأكد) أو رفضه (الحجز يتلغي والساعة ترجع متاحة) */
+  review(b: Booking, ok: boolean): void {
+    this.store.reviewPayment(b.id, ok);
+    this.toast.show(ok ? 'تم تأكيد الدفع والحجز ✔' : 'تم رفض الدفع وإلغاء الحجز', ok ? 'success' : 'info');
+  }
 }

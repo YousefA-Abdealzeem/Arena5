@@ -5,5 +5,6 @@ export const STATUS_MAP: Record<string, [string, string]> = {
   full: ['مكتملة', 'secondary'], registration: ['التسجيل مفتوح', 'success'], ongoing: ['جارية', 'primary'],
   finished: ['انتهت', 'secondary'], resolved: ['تم الحل', 'success'], active: ['نشط', 'success'],
   blocked: ['محظور', 'danger'], paid: ['تم التحويل', 'success'], missing: ['غير مرفوع', 'secondary'],
+  under_review: ['بانتظار مراجعة الدفع', 'warning'], verified: ['تم الدفع', 'success'], refunded: ['تم رد المبلغ', 'info'],
   online: ['أونلاين', 'info'], phone: ['تليفوني', 'dark'],
 };

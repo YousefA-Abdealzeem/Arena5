@@ -29,4 +29,19 @@ export const EXTRAS = [
   { name: 'حكم', price: 100 },
 ];
 
-export const PAYMENT_METHODS = ['فودافون كاش', 'إنستاباي', 'فوري', 'الدفع في الملعب (مع عربون)'];
+/** رقم استلام المدفوعات (فودافون كاش / إنستاباي / فوري) — غيّره من هنا فقط */
+export const PAYMENT_NUMBER = '01050202407';
+
+export interface PayMethod {
+  id: 'vodafone' | 'instapay' | 'fawry';
+  label: string; icon: string; howTo: string; refLabel: string;
+}
+export const PAY_METHODS: PayMethod[] = [
+  { id: 'vodafone', label: 'فودافون كاش', icon: 'smartphone',
+    howTo: 'افتح تطبيق «أنا فودافون» أو كود فودافون كاش وحوّل المبلغ بالظبط للرقم ده.', refLabel: 'رقم العملية (من رسالة فودافون كاش)' },
+  { id: 'instapay', label: 'إنستاباي', icon: 'account_balance',
+    howTo: 'افتح تطبيق إنستاباي واختار «إرسال» ثم «رقم الموبايل» وحوّل المبلغ بالظبط للرقم ده.', refLabel: 'رقم المرجع (Reference) من إنستاباي' },
+  { id: 'fawry', label: 'فوري', icon: 'receipt_long',
+    howTo: 'ادفع من تطبيق فوري أو أقرب منفذ فوري وحوّل المبلغ بالظبط للرقم ده.', refLabel: 'رقم العملية من إيصال فوري' },
+];
+export const payLabel = (id: string): string => PAY_METHODS.find(m => m.id === id)?.label ?? id;

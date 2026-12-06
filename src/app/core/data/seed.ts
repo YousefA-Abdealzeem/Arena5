@@ -1,4 +1,4 @@
-import { Db, Booking } from '../models/models';
+import { Db, Booking, PaymentMethodId } from '../models/models';
 
 export function ymd(offsetDays = 0): string {
   const d = new Date();
@@ -8,14 +8,30 @@ export function ymd(offsetDays = 0): string {
   return `${d.getFullYear()}-${m}-${day}`;
 }
 
+const PAY_IDS: PaymentMethodId[] = ['vodafone', 'instapay', 'fawry'];
+
 function bk(i: number, fieldId: string, off: number, h: number, hrs: number, name: string,
             source: 'online' | 'phone', status: Booking['status'], price: number): Booking {
-  return {
+  const total = price * hrs;
+  const b: Booking = {
     id: 'b' + i, fieldId, userId: source === 'online' ? 'u1' : 'ext', userName: name,
     phone: '0100000' + (1000 + i), date: ymd(off), startHour: h, hours: hrs,
-    total: price * hrs, deposit: Math.round(price * hrs * 0.25), extras: [],
+    total, extras: [],
     source, status, createdAt: ymd(off - 2),
   };
+  // الحجوزات الأونلاين مدفوعة مسبقًا: بتتراجع من صاحب الملعب قبل التأكيد
+  if (source === 'online') {
+    b.payment = {
+      method: PAY_IDS[i % 3],
+      amount: total,
+      senderPhone: b.phone,
+      reference: String(700000 + i * 137),
+      receiptName: null,
+      status: status === 'pending' ? 'under_review' : status === 'cancelled' ? 'refunded' : 'verified',
+      paidAt: new Date(ymd(off - 2) + 'T12:00:00').toISOString(),
+    };
+  }
+  return b;
 }
 
 export function buildSeed(): Db {
@@ -38,11 +54,11 @@ export function buildSeed(): Db {
       { id: 'g7', name: 'بني سويف', cities: ['بني سويف', 'الواسطى', 'ناصر'], active: false },
     ],
     fields: [
-      { id: 'f1', ownerId: 'o1', name: 'ملعب النجوم', governorate: 'أسيوط', city: 'أسيوط', address: 'شارع الجمهورية - بجوار مسجد النور', phone: '01000000002', size: '5x5', surface: 'نجيلة صناعية', features: ['إضاءة', 'كافيتيريا', 'حمامات', 'موقف سيارات'], priceDay: 150, priceNight: 250, nightFrom: 18, openHour: 10, closeHour: 24, depositPercent: 25, cancelHours: 12, status: 'approved', verified: true, featured: true, rating: 4.6, reviewsCount: 38, color: '#0b7a3e', closedSlots: [] },
-      { id: 'f2', ownerId: 'o1', name: 'ملعب الأبطال', governorate: 'أسيوط', city: 'ديروط', address: 'طريق الكورنيش', phone: '01000000002', size: '7x7', surface: 'نجيلة صناعية', features: ['إضاءة', 'حمامات'], priceDay: 220, priceNight: 350, nightFrom: 18, openHour: 12, closeHour: 24, depositPercent: 30, cancelHours: 24, status: 'approved', verified: false, featured: false, rating: 4.2, reviewsCount: 12, color: '#1d6fa5', closedSlots: [] },
-      { id: 'f3', ownerId: 'o2', name: 'ستاد الصعيد', governorate: 'المنيا', city: 'المنيا', address: 'شارع الإذاعة', phone: '01000000003', size: '7x7', surface: 'نجيلة صناعية', features: ['إضاءة', 'كافيتيريا', 'مدرجات'], priceDay: 200, priceNight: 320, nightFrom: 17, openHour: 9, closeHour: 24, depositPercent: 25, cancelHours: 12, status: 'approved', verified: true, featured: true, rating: 4.8, reviewsCount: 61, color: '#b5651d', closedSlots: [] },
-      { id: 'f4', ownerId: 'o2', name: 'ملعب الفراعنة', governorate: 'سوهاج', city: 'سوهاج', address: 'أمام الجامعة', phone: '01000000003', size: '5x5', surface: 'نجيلة صناعية', features: ['إضاءة', 'مياه'], priceDay: 120, priceNight: 200, nightFrom: 18, openHour: 14, closeHour: 24, depositPercent: 20, cancelHours: 12, status: 'pending', verified: false, featured: false, rating: 0, reviewsCount: 0, color: '#7b2d8e', closedSlots: [] },
-      { id: 'f5', ownerId: 'o2', name: 'ملعب النيل', governorate: 'قنا', city: 'قنا', address: 'كورنيش النيل', phone: '01000000003', size: '6x6', surface: 'نجيلة صناعية', features: ['إضاءة', 'كافيتيريا'], priceDay: 160, priceNight: 260, nightFrom: 18, openHour: 12, closeHour: 24, depositPercent: 25, cancelHours: 12, status: 'approved', verified: false, featured: false, rating: 4.0, reviewsCount: 7, color: '#c0392b', closedSlots: [] },
+      { id: 'f1', ownerId: 'o1', name: 'ملعب النجوم', governorate: 'أسيوط', city: 'أسيوط', address: 'شارع الجمهورية - بجوار مسجد النور', phone: '01000000002', size: '5x5', surface: 'نجيلة صناعية', features: ['إضاءة', 'كافيتيريا', 'حمامات', 'موقف سيارات'], priceDay: 150, priceNight: 250, nightFrom: 18, openHour: 10, closeHour: 24, cancelHours: 12, status: 'approved', verified: true, featured: true, rating: 4.6, reviewsCount: 38, color: '#0b7a3e', closedSlots: [] },
+      { id: 'f2', ownerId: 'o1', name: 'ملعب الأبطال', governorate: 'أسيوط', city: 'ديروط', address: 'طريق الكورنيش', phone: '01000000002', size: '7x7', surface: 'نجيلة صناعية', features: ['إضاءة', 'حمامات'], priceDay: 220, priceNight: 350, nightFrom: 18, openHour: 12, closeHour: 24, cancelHours: 24, status: 'approved', verified: false, featured: false, rating: 4.2, reviewsCount: 12, color: '#1d6fa5', closedSlots: [] },
+      { id: 'f3', ownerId: 'o2', name: 'ستاد الصعيد', governorate: 'المنيا', city: 'المنيا', address: 'شارع الإذاعة', phone: '01000000003', size: '7x7', surface: 'نجيلة صناعية', features: ['إضاءة', 'كافيتيريا', 'مدرجات'], priceDay: 200, priceNight: 320, nightFrom: 17, openHour: 9, closeHour: 24, cancelHours: 12, status: 'approved', verified: true, featured: true, rating: 4.8, reviewsCount: 61, color: '#b5651d', closedSlots: [] },
+      { id: 'f4', ownerId: 'o2', name: 'ملعب الفراعنة', governorate: 'سوهاج', city: 'سوهاج', address: 'أمام الجامعة', phone: '01000000003', size: '5x5', surface: 'نجيلة صناعية', features: ['إضاءة', 'مياه'], priceDay: 120, priceNight: 200, nightFrom: 18, openHour: 14, closeHour: 24, cancelHours: 12, status: 'pending', verified: false, featured: false, rating: 0, reviewsCount: 0, color: '#7b2d8e', closedSlots: [] },
+      { id: 'f5', ownerId: 'o2', name: 'ملعب النيل', governorate: 'قنا', city: 'قنا', address: 'كورنيش النيل', phone: '01000000003', size: '6x6', surface: 'نجيلة صناعية', features: ['إضاءة', 'كافيتيريا'], priceDay: 160, priceNight: 260, nightFrom: 18, openHour: 12, closeHour: 24, cancelHours: 12, status: 'approved', verified: false, featured: false, rating: 4.0, reviewsCount: 7, color: '#c0392b', closedSlots: [] },
     ],
     bookings: [
       bk(1, 'f1', 0, 18, 1, 'أحمد اللاعب', 'online', 'confirmed', 250),
@@ -88,7 +104,7 @@ export function buildSeed(): Db {
     ],
     complaints: [
       { id: 'c1', fromName: 'عمر حسن', fieldId: 'f1', subject: 'تأخير فتح الملعب', body: 'وصلنا في الميعاد والملعب كان مقفول لمدة 20 دقيقة.', date: ymd(-1), status: 'open' },
-      { id: 'c2', fromName: 'كريم سعد', fieldId: 'f2', subject: 'خصم العربون', body: 'اتخصم مني العربون رغم إني ألغيت قبل 24 ساعة.', date: ymd(-6), status: 'resolved', reply: 'تم رد العربون للاعب.' },
+      { id: 'c2', fromName: 'كريم سعد', fieldId: 'f2', subject: 'رد المبلغ', body: 'لم يتم رد المبلغ رغم إني ألغيت قبل 24 ساعة.', date: ymd(-6), status: 'resolved', reply: 'تم رد المبلغ للاعب.' },
     ],
     staff: [
       { id: 's1', ownerId: 'o1', name: 'سيد المشرف', phone: '01000000021', role: 'مشرف', active: true },
@@ -103,7 +119,7 @@ export function buildSeed(): Db {
       { id: 'pr1', title: 'أكاديمية النجوم للناشئين', type: 'ad', advertiser: 'أكاديمية النجوم', price: 1500, from: ymd(-10), to: ymd(20), active: true },
       { id: 'pr2', title: 'ملعب النجوم - ظهور مميز', type: 'featured', advertiser: 'الكابتن محمود', price: 500, from: ymd(-5), to: ymd(25), active: true },
     ],
-    settings: { commissionPerBooking: 15, freeMonths: 3, defaultDepositPercent: 25, defaultCancelHours: 12, maxNoShow: 3 },
+    settings: { commissionPerBooking: 15, freeMonths: 3, defaultCancelHours: 12, maxNoShow: 3 },
     verification: {
       o1: [
         { type: 'بطاقة الرقم القومي', fileName: 'id-front.jpg', status: 'approved' },

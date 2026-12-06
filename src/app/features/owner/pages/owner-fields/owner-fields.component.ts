@@ -25,7 +25,7 @@ export class OwnerFieldsComponent {
     this.store.db.fields.push({
       id: this.store.uid('f'), ownerId: this.ctx.ownerId, name: this.nf.name, governorate: this.nf.gov, city: this.nf.city,
       address: '', phone: '', size: this.nf.size, surface: 'نجيلة صناعية', features: [], priceDay: 150, priceNight: 220,
-      nightFrom: 18, openHour: 12, closeHour: 24, depositPercent: s.defaultDepositPercent, cancelHours: s.defaultCancelHours,
+      nightFrom: 18, openHour: 12, closeHour: 24, cancelHours: s.defaultCancelHours,
       status: 'pending', verified: false, featured: false, rating: 0, reviewsCount: 0, color: '#0b7a3e', closedSlots: [],
     });
     this.store.save(); this.adding = false; this.nf = { name: '', gov: '', city: '', size: '5x5' };
