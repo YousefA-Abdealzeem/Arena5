@@ -61,13 +61,13 @@
 }
 @media (max-width: 768px) {
   .looking-for-players {
-    background-attachment: scroll;
+    background-attachment: fixed;
     background-position: 35% center; /* غيّر النسبة عشان تختار الجزء اللي يبان من الصورة */
     background-size: cover;
   }
 
   .how-it-works {
-    background-attachment: scroll;
+    background-attachment: fixed;
     background-position: 35% center;
     background-size: cover;
   }
