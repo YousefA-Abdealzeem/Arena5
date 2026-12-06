@@ -699,3 +699,24 @@ select.au-in option { background: #121a15; color: var(--text); }
 .pay-num small { display: block; color: var(--muted); font-size: 11.5px; }
 .pay-num b { font-family: 'Cairo', sans-serif; font-size: 1.25rem; letter-spacing: .5px; color: var(--primary); font-variant-numeric: tabular-nums; }
 @media (max-width: 575px) { .pay-opts { grid-template-columns: 1fr; } .pay-opt { flex-direction: row; justify-content: flex-start; padding: .7rem 1rem; } }
+
+
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  html,
+  html * {
+    cursor: none !important;
+  }
+
+  /* سيب مؤشر الكتابة في الحقول عشان الكتابة تفضل واضحة */
+  input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  [contenteditable="true"] {
+    cursor: text !important;
+  }
+}
+
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-smooth iframe { pointer-events: none; }

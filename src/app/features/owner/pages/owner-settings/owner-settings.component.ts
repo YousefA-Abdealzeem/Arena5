@@ -9,11 +9,11 @@ import { OwnerContext } from '../../owner-context.service';
   styleUrls: ['./owner-settings.component.css'],
 })
 export class OwnerSettingsComponent {
-  deposit = 25; cancel = 12; payMethod = 'فودافون كاش'; payNo = '';
+  cancel = 12; payMethod = 'فودافون كاش'; payNo = '';
   n = { wa: true, cancel: true, daily: false };
   constructor(private store: StoreService, private ctx: OwnerContext, private toast: ToastService) {
     const f = ctx.fields()[0];
-    if (f) { this.deposit = this.cancel = f.cancelHours; }
+    if (f) { this.cancel = f.cancelHours; }
   }
   apply(): void {
     this.ctx.fields().forEach(f => { f.cancelHours = this.cancel; });

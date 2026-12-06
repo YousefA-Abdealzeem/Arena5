@@ -41,7 +41,7 @@
           <div class="d-flex justify-content-between"><span>السعر الصباحي</span><strong>{{ f.priceDay | egp }}</strong></div>
           <div class="d-flex justify-content-between"><span>السعر المسائي (من {{ f.nightFrom | hour }})</span><strong>{{ f.priceNight | egp }}</strong></div>
           <div class="d-flex justify-content-between"><span>مواعيد العمل</span><strong>{{ f.openHour | hour }} - {{ f.closeHour | hour }}</strong></div>
-          <div class="d-flex justify-content-between"><span>العربون</span><strong>{{ f.cancelHours }}%</strong></div>
+          <div class="d-flex justify-content-between"><span>الدفع</span><strong>مسبق بالكامل</strong></div>
           <div class="d-flex justify-content-between"><span>إلغاء مجاني قبل</span><strong>{{ f.cancelHours }} ساعة</strong></div>
         </div>
         <div class="muted mb-2">ساعات متاحة اليوم: <strong>{{ store.freeHoursCount(f, today) }}</strong></div>

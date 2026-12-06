@@ -1,4 +1,4 @@
-<app-page-header title="ملاعبي والأسعار" subtitle="الأسعار والمواعيد وسياسة العربون والإلغاء">
+<app-page-header title="ملاعبي والأسعار" subtitle="الأسعار والمواعيد وسياسة الإلغاء">
   <button class="btn-g" (click)="adding = !adding"><span class="material-symbols-outlined">add</span> إضافة ملعب</button>
 </app-page-header>
 <div class="card-g mb-3" *ngIf="adding">
@@ -22,7 +22,6 @@
     <div class="col-6 col-md-2"><label class="form-label">المسائي من</label><select class="form-select" [(ngModel)]="f.nightFrom"><option *ngFor="let h of hrs" [ngValue]="h">{{ h | hour }}</option></select></div>
     <div class="col-6 col-md-2"><label class="form-label">يفتح</label><select class="form-select" [(ngModel)]="f.openHour"><option *ngFor="let h of hrs" [ngValue]="h">{{ h | hour }}</option></select></div>
     <div class="col-6 col-md-2"><label class="form-label">يقفل</label><select class="form-select" [(ngModel)]="f.closeHour"><option *ngFor="let h of hrsEnd" [ngValue]="h">{{ h | hour }}</option></select></div>
-    <div class="col-6 col-md-3"><label class="form-label">نسبة العربون %</label><input type="number" min="10" max="100" class="form-control" ></div>
     <div class="col-6 col-md-3"><label class="form-label">إلغاء مجاني قبل (ساعة)</label><input type="number" class="form-control" [(ngModel)]="f.cancelHours"></div>
     <div class="col-12 col-md-3 d-flex align-items-end"><button class="btn-g" (click)="save(f)">حفظ</button></div>
   </div>

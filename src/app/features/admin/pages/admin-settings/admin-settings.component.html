@@ -4,7 +4,6 @@
     <h3>العمولة والسياسات</h3>
     <label class="form-label">عمولة الحجز الأونلاين (جنيه ثابت)</label><input type="number" class="form-control mb-2" [(ngModel)]="s.commissionPerBooking">
     <label class="form-label">أشهر مجانية للملاعب الجديدة</label><input type="number" class="form-control mb-2" [(ngModel)]="s.freeMonths">
-    <label class="form-label">نسبة العربون الافتراضية %</label><input type="number" class="form-control mb-2" [(ngModel)]="s">
     <label class="form-label">ساعات الإلغاء المجاني الافتراضية</label><input type="number" class="form-control mb-2" [(ngModel)]="s.defaultCancelHours">
     <label class="form-label">عدد مرات الغياب قبل الحظر التلقائي</label><input type="number" class="form-control mb-3" [(ngModel)]="s.maxNoShow">
     <button class="btn-g" (click)="save()">حفظ</button>
