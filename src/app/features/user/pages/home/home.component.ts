@@ -23,6 +23,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   @ViewChild('spin',  { static: true }) spinRef!: ElementRef<HTMLElement>;
   @ViewChild('brandSlot', { static: true }) brandSlotRef!: ElementRef<HTMLElement>;
   @ViewChild('brand',     { static: true }) brandRef!: ElementRef<HTMLElement>;
+  @ViewChild('dome',      { static: true }) domeRef!: ElementRef<HTMLElement>;   // القبّة (نص الدايرة) اللي نازلة من الناف بار
 
   // ----- How it works (كروت متراصة مع السكرول) -----
   @ViewChild('how',   { static: true }) howRef!: ElementRef<HTMLElement>;
@@ -35,7 +36,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   @ViewChild('bzText', { static: true }) bzTextRef!: ElementRef<HTMLElement>;
   @ViewChildren('bzCh') bzChRefs!: QueryList<ElementRef<HTMLElement>>;
 
-  private readonly ZOOM_INDEX = 3;     // 0=A 1=R 2=E 3=N 4=A 5=5  (الحرف اللي هيتعمله زوم)
+  private readonly ZOOM_INDEX = 3;     // 0=A 1=r 2=e 3=n 4=a 5=5  (الحرف اللي هيتعمله زوم)
   private readonly ZOOM_FX = 0.17;     // مكان عمود الحرف الرأسي جوه الحرف (0 = أقصى الشمال ... 1 = أقصى اليمين)
   private readonly STEM_RATIO = 0.18;  // سمك العمود ÷ عرض الحرف (تقدير)
   private bz = { lx: 0, ly: 0, s0: 0.3, sEnd: 40 };
@@ -52,21 +53,23 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
 
   // ----- حالة الكورة -----
   private raf = 0;
-  private flying = false;          // تأثير السكرول (لاب فقط، الكورة مخفية ف التليفون)
+  private flying = false;          // تأثير السكرول
   private reduce = false;
   private mq?: MediaQueryList;
   private lastX = 0;
   private s = { angle: 0, v: 12, tx: 0, ty: 0, tgx: 0, tgy: 0, hover: 0, on: false,
                 hx: 34, hy: 28, thx: 34, thy: 28, last: 0 };
 
-  // ----- حالة اسم الموقع (هيرو → ناف بار) -----
+  // ----- حالة اسم الموقع (هيرو → ناف بار) + لمس الحروف -----
   private brandRaf = 0;
   private brandActive = false;
   private navBrand?: HTMLElement | null;
+  private chOn: HTMLElement | null = null;
+  private chTimer: any = 0;
 
   constructor(public store: StoreService, private router: Router, public i18n: I18nService, private zone: NgZone) {}
 
-  // ================= الكورة + الاسم =================
+  // ================= التهيئة =================
   ngAfterViewInit(): void {
     if (typeof window === 'undefined') return;
     this.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -75,6 +78,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     this.syncMode();
 
     this.zone.runOutsideAngular(() => {
+      // الكورة
       const el = this.ballRef.nativeElement;
       el.addEventListener('pointerenter', this.onEnter);
       el.addEventListener('pointermove', this.onMove);
@@ -83,6 +87,11 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
       el.addEventListener('pointerdown', this.onDown);
       el.addEventListener('pointerup', this.onUp);
       this.raf = requestAnimationFrame(this.tick);
+
+      // اسم الموقع + لمس الحروف (مرة واحدة هنا، مش جوه الـ frame)
+      const bs = this.brandSlotRef.nativeElement;
+      bs.addEventListener('pointerdown', this.onBrandDown);
+      bs.addEventListener('pointermove', this.onBrandMove);
       this.brandRaf = requestAnimationFrame(this.brandTick);
 
       // كروت How it works
@@ -101,8 +110,22 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   ngOnDestroy(): void {
     cancelAnimationFrame(this.raf);
     cancelAnimationFrame(this.brandRaf);
+    clearTimeout(this.chTimer);
     this.resetNavBrand();
     this.mq?.removeEventListener('change', this.syncMode);
+
+    const el = this.ballRef?.nativeElement;
+    el?.removeEventListener('pointerenter', this.onEnter);
+    el?.removeEventListener('pointermove', this.onMove);
+    el?.removeEventListener('pointerleave', this.onLeave);
+    el?.removeEventListener('pointercancel', this.onLeave);
+    el?.removeEventListener('pointerdown', this.onDown);
+    el?.removeEventListener('pointerup', this.onUp);
+
+    const bs = this.brandSlotRef?.nativeElement;
+    bs?.removeEventListener('pointerdown', this.onBrandDown);
+    bs?.removeEventListener('pointermove', this.onBrandMove);
+
     window.removeEventListener('scroll', this.layoutHow);
     window.removeEventListener('resize', this.layoutHow);
     window.removeEventListener('scroll', this.updateBz);
@@ -111,6 +134,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
 
   private syncMode = () => { this.flying = !this.reduce; };   // شغّال على كل الشاشات
 
+  // ================= الكورة =================
   private onEnter = (e: PointerEvent) => { this.s.on = true; this.lastX = e.clientX; };
   private onLeave = () => { const s = this.s; s.on = false; s.tgx = 0; s.tgy = 0; s.thx = 34; s.thy = 28; };
   private onUp = (e: PointerEvent) => { if (e.pointerType === 'touch') this.onLeave(); };
@@ -180,7 +204,40 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     this.wrapRef.nativeElement.style.setProperty('--fly', q.toFixed(3));
   };
 
-  // ================= اسم الموقع: من الهيرو للناف بار =================
+  // ================= حروف الاسم باللمس =================
+  private chAt(x: number, y: number): HTMLElement | null {
+    const t = document.elementFromPoint(x, y) as HTMLElement | null;
+    return t?.closest?.('.hero-brand .ch') as HTMLElement | null;
+  }
+
+  private pop(el: HTMLElement | null): void {
+    if (!el || el === this.chOn) return;
+
+    this.chOn?.classList.remove('on');
+    this.chOn = el;
+
+    el.classList.remove('on');
+    void el.offsetWidth;            // يعيد تشغيل الأنيميشن
+    el.classList.add('on');
+
+    navigator.vibrate?.(6);
+
+    clearTimeout(this.chTimer);
+    this.chTimer = setTimeout(() => {
+      el.classList.remove('on');
+      if (this.chOn === el) this.chOn = null;
+    }, 950);
+  }
+
+  private onBrandDown = (e: PointerEvent) => {
+    if (e.pointerType !== 'mouse') this.pop(this.chAt(e.clientX, e.clientY));
+  };
+
+  private onBrandMove = (e: PointerEvent) => {
+    if (e.pointerType === 'touch') this.pop(this.chAt(e.clientX, e.clientY));
+  };
+
+  // ================= اسم الموقع: من الهيرو للناف بار + القبّة =================
   private resetNavBrand(): void {
     const nb = this.navBrand ?? document.querySelector<HTMLElement>('.u-nav .brand');
     if (nb) { nb.style.removeProperty('opacity'); nb.style.removeProperty('pointer-events'); }
@@ -192,9 +249,14 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     const nb = this.navBrand;
     if (!nb) return;
     const brand = this.brandRef.nativeElement;
+    const dome = this.domeRef.nativeElement;
 
     if (this.reduce) {
-      if (this.brandActive) { this.brandActive = false; this.resetNavBrand(); brand.style.transform = ''; brand.style.opacity = ''; }
+      if (this.brandActive) {
+        this.brandActive = false; this.resetNavBrand();
+        brand.style.transform = ''; brand.style.opacity = '';
+        dome.style.removeProperty('--dome');
+      }
       return;
     }
     this.brandActive = true;
@@ -217,7 +279,10 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     const bo = 1 - clamp((p - 0.45) / 0.5);              // شفافية الاسم الكبير (يخف تدريجي)
     brand.style.transform = `translate3d(${(ncx - scx) * e}px,0,0) scale(${1 + (sEnd - 1) * e})`;
     brand.style.opacity = String(bo);
-    this.brandSlotRef.nativeElement.classList.toggle('gone', bo < 0.25);   // الحروف توقف تستجيب للماوس لما الاسم يبهت
+    this.brandSlotRef.nativeElement.classList.toggle('gone', bo < 0.25);   // الحروف توقف تستجيب لما الاسم يبهت
+
+    // القبّة: بتطلع مع السكرول (طبيعي) وكمان بتبهت وترجع لمكانها لما ترجع فوق
+    dome.style.setProperty('--dome', clamp(p / 0.7).toFixed(3));
 
     const f = clamp((p - 0.75) / 0.25);                  // اسم الناف بار يظهر في آخر المشوار
     nb.style.opacity = String(f);
@@ -285,7 +350,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     const z = clamp(p / 0.8);                                   // الزوم بيخلص عند 80% من السكرول
     const s = s0 * Math.pow(sEnd / s0, z);                      // زوم أُسّي = سرعة إحساس ثابتة
     const a = 0.14 + 0.86 * Math.pow(clamp(z / 0.7), 1.5);      // الاسم يبدأ باهت وينور مع الزوم
-    const fill = clamp((z - 0.82) / 0.18);                      // آخر الزوم: الشاشة تتملي لون كامل (يضمن مفيش فراغات)
+    const fill = clamp((z - 0.82) / 0.18);                      // آخر الزوم: الشاشة تتملي لون كامل
     const o = p < 0.9 ? 1 : clamp(1 - (p - 0.9) / 0.1);         // آخر 10%: يخفت وينزل على اللي بعده
 
     t.style.transform = `translate(${-lx}px,${-ly}px) scale(${s})`;
