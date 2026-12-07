@@ -10,10 +10,15 @@ import { StatusBadgeComponent } from './components/status-badge/status-badge.com
 import { ToastsComponent } from './components/toasts/toasts.component';
 import { BallLoaderComponent } from './components/ball-loader/ball-loader.component';
 import { ParallaxDirective } from './directives/parallax.directive';
+import { RevealDirective } from './directives/reveal.directive';
+import { CountUpDirective } from './directives/count-up.directive';
+import { SplitTextDirective } from './directives/split-text.directive';
+import { MagnetDirective } from './directives/magnet.directive';
 
 const DECLS = [
   HourPipe, EgpPipe, ArDatePipe, StatusBadgeComponent, StatCardComponent,
   PageHeaderComponent, FieldCardComponent, ToastsComponent, BallLoaderComponent, ParallaxDirective,
+  RevealDirective, CountUpDirective, SplitTextDirective, MagnetDirective
 ];
 
 @NgModule({

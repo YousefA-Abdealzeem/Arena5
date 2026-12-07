@@ -3,6 +3,7 @@ import { NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Rout
 import { Subscription } from 'rxjs';
 import { LoaderService } from './core/services/loader.service';
 import { SmoothScrollService } from './core/services/smooth-scroll.service';
+import { FxService } from './core/services/fx.service';
 
 @Component({
   selector: 'app-root',
@@ -17,6 +18,7 @@ export class AppComponent implements OnInit, OnDestroy { // ← أضفنا OnIni
   constructor(
     router: Router,
     loader: LoaderService,
+    private fx: FxService,
     private smooth: SmoothScrollService, // ← جديد
   ) {
     this.subs.add(loader.loading$.subscribe(v => (this.loading = v)));

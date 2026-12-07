@@ -3,7 +3,7 @@
   <div class="inner">
     <a routerLink="/home" class="brand" [attr.aria-label]="i18n.t('brand')">
       <span class="brand-mark"><span class="material-symbols-outlined">sports_soccer</span></span>
-      <span class="brand-text"><b>{{ i18n.t('brand') }}</b><small>{{ i18n.t('brandTag') }}</small></span>
+      <span class="brand-text"><b>{{ i18n.t('brand') }}</b></span>
     </a>
 
     <nav class="links" [attr.aria-label]="i18n.t('mainNavAria')" (mouseleave)="leave()">
@@ -34,7 +34,7 @@
       </div>
       <ng-template #guest><a routerLink="/auth/login" class="login-link">{{ i18n.t('navLogin') }}</a></ng-template>
 
-      <a routerLink="/home/fields" class="btn-g btn-nav book-btn">{{ i18n.t('navBook') }}</a>
+      <a routerLink="/home/fields" class="btn-g btn-nav book-btn" appMagnet>{{ i18n.t('navBook') }}</a>
     </div>
   </div>
 </header>
