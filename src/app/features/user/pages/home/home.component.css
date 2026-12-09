@@ -189,3 +189,72 @@ html[lang="en"] .bz-text, html[lang="en"] .bz-text * { font-family: 'Cairo', san
   .bz { height: auto; }
   .bz-pin { position: static; height: 60vh; display: grid; place-items: center; }
 }
+
+/* ---------- بطل الهيرو: لاب + تليفون ---------- */
+.hs-frame { display: block; position: absolute; z-index: 1; left: 50%; aspect-ratio: 3 / 2; }
+.hs-frame img { display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.hs-scroll, .hs-char, .hs-body, .hs-base { position: absolute; inset: 0; }
+.hs-base { width: 100%; height: 100%; }
+.hs-scroll { transform-origin: 31% 35%; }
+.hs-char { transform-origin: 31% 75%; will-change: transform, opacity; }
+.hs-body { transform-origin: 31% 100%; will-change: transform; }
+.hs-head { position: absolute; left: 17.363%; top: -0.836%; width: 28.828%; aspect-ratio: 540 / 660; pointer-events: none; }
+.hero .hero-visual { display: none; }                       /* الكورة القديمة: الولد واخد مكانها */
+
+@media (min-width: 992px) {
+  .hero-bg { container-type: size; }
+  .hero-bg::before { display: none; }                      /* صورة الخلفية القديمة */
+  .hero-bg::after {                                         /* تعتيم من تحت بس عشان وش الولد يفضل منوّر */
+    z-index: 2;
+    background: linear-gradient(to top, var(--bg) 0%, rgba(8, 11, 10, .55) 30%, rgba(8, 11, 10, 0) 65%);
+  }
+  .hs-frame {
+    top: 0;
+    width: 100%;                                            /* احتياطي للمتصفحات القديمة */
+    width: max(100cqw, 150cqh);                             /* زي cover: الصورة نسبتها 3:2 */
+    transform: translateX(-50%);
+  }
+  .hs-back { transform: scale(1.05); }                      /* هامش عشان حركة الملعب */
+}
+
+/* ---------- تابلت وموبايل: الولد طالع من تحت القبّة ---------- */
+@media (max-width: 991px) {
+  .hero { --cw: min(200vw, 88vh, 900px); --cw: min(200vw, 88svh, 900px); }                       /* حجم الولد: كبّر/صغّر من هنا */
+  .hs-frame { top: calc(6.5rem + 20.5vw); width: var(--cw); transform: translateX(-30.6%); }
+  .hs-frame .hs-back { display: none; }                     /* ملعب اللاب مايظهرش هنا */
+  .hs-char {                                                /* آخر الجسم بيدوب تحت الكلام */
+    -webkit-mask-image: linear-gradient(to bottom, #000 42%, transparent 84%);
+            mask-image: linear-gradient(to bottom, #000 42%, transparent 84%);
+  }
+  .hero .hero-copy { position: relative; margin-top: calc(var(--cw) * .40); }
+}
+@media (max-width: 767px) {
+  .hs-frame { top: calc(4rem + 20.5vw); }
+}
+
+/* ---------- تليفون/تابلت: ملعب الولد من أول الصفحة (ورا القبّة) ---------- */
+@media (max-width: 991px) {
+  .hero-bg::before {
+    position: absolute; top: 0; left: 0; width: 100%; height: 114vw;
+    background: url("/assets/hero-bg-mobile.webp") top center / 100% 100% no-repeat;
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+            mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  }
+  .hero-bg::after { background: linear-gradient(to top, var(--bg) 0%, rgba(8, 11, 10, .6) 25%, rgba(8, 11, 10, 0) 55%); }
+}
+
+/* ---------- الناف بار عايمة فوق الهيرو: ننزّل المحتوى تحتها ---------- */
+.hero { --nav: 84px; padding-top: calc(5.5rem + var(--nav)); }
+@media (min-width: 992px) {
+  .hs-scroll { top: var(--nav); bottom: calc(-1 * var(--nav)); }
+}
+@media (max-width: 991px) {
+  .hero-dome { height: calc(6.5rem + 21.6vw + var(--nav)); }
+  .hs-frame  { top: calc(6.5rem + 20.5vw + var(--nav)); }
+  .hero-bg::before { height: calc(114vw + var(--nav)); }
+}
+@media (max-width: 767px) {
+  .hero { padding-top: calc(3rem + var(--nav)); }
+  .hero-dome { height: calc(4rem + 21.6vw + var(--nav)); }
+  .hs-frame  { top: calc(4rem + 20.5vw + var(--nav)); }
+}

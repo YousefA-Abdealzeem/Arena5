@@ -1,5 +1,8 @@
 import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { Router } from '@angular/router';
+import gsap from 'gsap';
+import Lenis from 'lenis';
+import { createHeroHead, HeroHead } from './hero-head';
 import { StoreService } from '../../../../core/services/store.service';
 import { I18nService } from '../../../../core/services/i18n.service';
 import { Tournament } from '../../../../core/models/models';
@@ -24,6 +27,10 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   @ViewChild('brandSlot', { static: true }) brandSlotRef!: ElementRef<HTMLElement>;
   @ViewChild('brand',     { static: true }) brandRef!: ElementRef<HTMLElement>;
   @ViewChild('dome',      { static: true }) domeRef!: ElementRef<HTMLElement>;   // القبّة (نص الدايرة) اللي نازلة من الناف بار
+
+  // ----- بطل الهيرو: راس الولد بتتحرك ناحية الماوس -----
+  @ViewChild('hsFrame', { static: true }) hsFrameRef!: ElementRef<HTMLElement>;
+  @ViewChild('hsHead',  { static: true }) hsHeadRef!:  ElementRef<HTMLCanvasElement>;
 
   // ----- How it works (كروت متراصة مع السكرول) -----
   @ViewChild('how',   { static: true }) howRef!: ElementRef<HTMLElement>;
@@ -67,6 +74,13 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   private chOn: HTMLElement | null = null;
   private chTimer: any = 0;
 
+  // ----- راس الولد + السكرول الناعم -----
+  private head?: HeroHead;
+  private intro?: gsap.core.Timeline;
+  private introTimer?: gsap.core.Tween;
+  private lenis?: Lenis;
+  private lenisRaf = (time: number) => this.lenis?.raf(time * 1000);
+
   constructor(public store: StoreService, private router: Router, public i18n: I18nService, private zone: NgZone) {}
 
   // ================= التهيئة =================
@@ -94,6 +108,17 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
       bs.addEventListener('pointermove', this.onBrandMove);
       this.brandRaf = requestAnimationFrame(this.brandTick);
 
+      // راس الولد 3D بتتبع الماوس (GSAP)
+      this.buildIntro();
+      this.head = createHeroHead(this.hsHeadRef.nativeElement, () => this.intro?.play());
+
+      // Lenis smooth scroll (متزامن مع GSAP ticker)
+      if (!this.reduce) {
+        this.lenis = new Lenis({ lerp: 0.1 });
+        gsap.ticker.add(this.lenisRaf);
+        gsap.ticker.lagSmoothing(0);
+      }
+
       // كروت How it works
       this.layoutHow();
       window.addEventListener('scroll', this.layoutHow, { passive: true });
@@ -110,6 +135,11 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   ngOnDestroy(): void {
     cancelAnimationFrame(this.raf);
     cancelAnimationFrame(this.brandRaf);
+    this.introTimer?.kill();
+    this.intro?.kill();
+    this.head?.destroy();
+    gsap.ticker.remove(this.lenisRaf);
+    this.lenis?.destroy();
     clearTimeout(this.chTimer);
     this.resetNavBrand();
     this.mq?.removeEventListener('change', this.syncMode);
@@ -161,7 +191,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
 
     const slot = this.slotRef.nativeElement;
     const rect = slot.getBoundingClientRect();
-    if (rect.width === 0) return;   // الكورة مخفية (تليفون): مفيش حاجة تتحسب
+    if (rect.width === 0) return;   // الكورة مخفية (تليفون / لاب فيه الولد): مفيش حاجة تتحسب
     if (!this.flying && (rect.bottom < -60 || rect.top > window.innerHeight + 60)) return;   // برا الشاشة: وفّر أداء
 
     // دوران بقصور ذاتي: يسرّع مع الهوفر ويهدّى لوحده بعد ما تسيبها
@@ -203,6 +233,37 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     tilt.style.setProperty('--hy', s.hy + '%');
     this.wrapRef.nativeElement.style.setProperty('--fly', q.toFixed(3));
   };
+
+  // ================= أنيميشن الدخول 3D =================
+  private buildIntro(): void {
+    if (this.reduce) return;
+    const frame = this.hsFrameRef.nativeElement;
+    const back = frame.querySelector('.hs-back');
+    const char = frame.querySelector('.hs-char');
+    const copy = frame.closest('.hero')!.querySelector('.hero-copy');
+
+    const phone = window.innerWidth <= 991;
+    const name = frame.closest('.hero')!.querySelector('.brand-text');
+
+    this.intro = gsap.timeline({ paused: true })
+      // الاسم: بينزل من فوق (تليفون)
+      .fromTo(name, { opacity: 0, y: -90, rotationX: 90, transformPerspective: 800 },
+        { opacity: 1, y: 0, rotationX: 0, duration: 1, ease: 'back.out(1.6)', clearProps: 'transform,opacity' }, 0)
+      // الملعب: زووم للورا
+      .fromTo(back, { scale: 1.25, opacity: 0 }, { scale: 1.05, opacity: 1, duration: 1.6, ease: 'power3.out' }, 0)
+      // الولد: داخل من العمق وهو بيلف
+      .fromTo(char,
+        { opacity: 0, z: -900, y: 140, rotationY: -80, rotationX: 12, transformPerspective: 1400 },
+        { opacity: 1, z: 0, y: 0, rotationY: 0, rotationX: 0, duration: 1.7, ease: 'back.out(1.2)' }, 0.25)
+      // الكلام: بيتفتح زي الباب
+      .fromTo(copy,
+        { opacity: 0, x: phone ? 0 : 90, y: phone ? 70 : 0, rotationY: phone ? 0 : 40, rotationX: phone ? -35 : 0, transformPerspective: 1000 },
+        { opacity: 1, x: 0, y: 0, rotationY: 0, rotationX: 0, duration: 1.2, ease: 'power3.out', clearProps: 'transform,opacity' }, phone ? 1.1 : 0.5)
+      // بصّة سريعة أول ما يوصل
+      .call(() => this.head?.glance(0.9, -0.2), [], 1.4);
+
+    this.introTimer = gsap.delayedCall(3, () => this.intro?.play());   // احتياطي لو صورة اتأخرت
+  }
 
   // ================= حروف الاسم باللمس =================
   private chAt(x: number, y: number): HTMLElement | null {

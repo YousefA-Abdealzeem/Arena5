@@ -1,6 +1,20 @@
 <!-- HERO SECTION -->
 <section class="hero fullbleed" appParallax>
-  <div class="hero-bg"></div>
+  <!-- خلفية الهيرو: الولد (طبقتين: الجسم + راس 3D وعيون بتتبع الماوس) -->
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hs-frame" #hsFrame>
+      <img class="hs-base hs-back" src="/assets/hero-bg-v3.webp" alt="" draggable="false">
+      <div class="hs-scroll">
+        <div class="hs-char">
+          <div class="hs-body">
+            <!-- الراس والرقبة ورا الجسم، فالياقة بتغطي آخر الرقبة -->
+            <canvas class="hs-head" #hsHead></canvas>
+            <img class="hs-base" src="/assets/hero-body-v3.webp" alt="" draggable="false">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
   <div class="hero-dome" #dome aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-brand-slot text-center" #brandSlot aria-hidden="true">
@@ -21,33 +35,33 @@
         </div>
       </div>
 
-      <!-- الكورة الزجاجية + كروت عايمة -->
+      <!-- الكورة الزجاجية + كروت عايمة (مخفية على اللاب عشان الولد واخد مكانها) -->
       <div class="hero-visual" aria-hidden="true">
-  <div class="hb-wrap px" #wrap style="--k:16">
-    <div class="hb-rings"><i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i></div>
-    <div class="orbit"><i></i><i></i><i></i></div>
-    <div class="hb-glow"></div>
+        <div class="hb-wrap px" #wrap style="--k:16">
+          <div class="hb-rings"><i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i></div>
+          <div class="orbit"><i></i><i></i><i></i></div>
+          <div class="hb-glow"></div>
 
-    <div class="hb-slot" #slot>
-      <div class="hb-shadow"></div>
-      <div class="hb-ball" #ball>
-        <i class="hb-halo"></i>
-        <div class="hb-persp">
-          <div class="hb-tilt" #tilt>
-            <div class="hb-spin" #spin>
-              <img src="/assets/match-ball.webp" alt="" width="900" height="900" draggable="false" decoding="async">
+          <div class="hb-slot" #slot>
+            <div class="hb-shadow"></div>
+            <div class="hb-ball" #ball>
+              <i class="hb-halo"></i>
+              <div class="hb-persp">
+                <div class="hb-tilt" #tilt>
+                  <div class="hb-spin" #spin>
+                    <img src="/assets/match-ball.webp" alt="" width="900" height="900" draggable="false" decoding="async">
+                  </div>
+                  <i class="hb-shade"></i>
+                </div>
+              </div>
             </div>
-            <i class="hb-shade"></i>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
 
-  <div class="px au-chip c1" style="--k:30"><div class="aci"><span class="material-symbols-outlined">star</span><b>4.8</b> {{ i18n.t('heroChip1') }}</div></div>
-  <div class="px au-chip c2" style="--k:24"><div class="aci"><span class="material-symbols-outlined">bolt</span>{{ i18n.t('heroChip2') }}</div></div>
-  <div class="px au-chip c3" style="--k:36"><div class="aci"><span class="material-symbols-outlined">stadium</span><b>{{ store.approvedFields().length }}+</b> {{ i18n.t('heroChip3') }}</div></div>
-</div>
+        <div class="px au-chip c1" style="--k:30"><div class="aci"><span class="material-symbols-outlined">star</span><b>4.8</b> {{ i18n.t('heroChip1') }}</div></div>
+        <div class="px au-chip c2" style="--k:24"><div class="aci"><span class="material-symbols-outlined">bolt</span>{{ i18n.t('heroChip2') }}</div></div>
+        <div class="px au-chip c3" style="--k:36"><div class="aci"><span class="material-symbols-outlined">stadium</span><b>{{ store.approvedFields().length }}+</b> {{ i18n.t('heroChip3') }}</div></div>
+      </div>
     </div>
 
     <!-- SMART LOCATION SEARCH BAR -->
